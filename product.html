@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>T-shirt Anniversaire Personnalisé · Chapitre [Âge] · Magnifique depuis [Année]</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f3f3f3;
+      color: #111;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: #111;
+      padding: 16px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo { font-size: 16px; font-weight: 700; letter-spacing: 6px; color: #fff; text-transform: uppercase; }
+    header nav a { color: rgba(255,255,255,0.5); text-decoration: none; margin-left: 28px; font-size: 12px; letter-spacing: 0.3px; transition: color 0.2s; }
+    header nav a:hover { color: #fff; }
+
+    /* ── BREADCRUMB ── */
+    .breadcrumb {
+      padding: 11px 48px;
+      font-size: 11px;
+      color: #aaa;
+      letter-spacing: 0.2px;
+    }
+    .breadcrumb a { color: #aaa; text-decoration: none; }
+    .breadcrumb a:hover { color: #111; }
+
+    /* ── LAYOUT ── */
+    .product-container {
+      max-width: 1080px;
+      margin: 36px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    /* ── LEFT: GALLERY ── */
+    .product-gallery { position: sticky; top: 20px; }
+
+    .gallery-main {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #e4e4e4;
+    }
+
+    #mainMockup {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Upload badge */
+    .upload-arrow-badge {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111;
+      border-radius: 4px;
+      padding: 9px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .upload-arrow-badge:hover { background: #333; }
+    .upload-arrow-text { display: flex; flex-direction: column; gap: 1px; }
+    .upload-arrow-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+    .upload-arrow-sub {
+      font-size: 9px;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.2px;
+    }
+    .upload-arrow-caret {
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      animation: bounce-down 1.4s ease-in-out infinite;
+    }
+    @keyframes bounce-down {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(3px); }
+    }
+
+    /* Thumbnails */
+    .thumb-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      justify-content: center;
+    }
+    .thumb-img {
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.2s;
+    }
+    .thumb-img.active { border-color: #111; }
+    .thumb-img:hover:not(.active) { border-color: #aaa; }
+
+    /* ── RIGHT: FORM ── */
+    .product-form { }
+
+    h1.product-title {
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: #111;
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+    .product-title-sub {
+      display: block;
+      font-size: 12px;
+      color: #999;
+      font-weight: 400;
+      margin-top: 5px;
+    }
+
+    .reviews-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .stars { color: #111; font-size: 12px; letter-spacing: 2px; }
+    .review-count { color: #aaa; font-size: 11px; text-decoration: underline; cursor: pointer; }
+    .in-stock { font-size: 11px; color: #2a7a3b; font-weight: 600; letter-spacing: 0.3px; }
+
+    .price-row {
+      margin-bottom: 22px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #e8e8e8;
+    }
+    .price-line { display: flex; align-items: baseline; gap: 10px; }
+    .price { font-size: 28px; font-weight: 700; color: #111; letter-spacing: -0.5px; }
+    .price-orig { font-size: 16px; color: #bbb; text-decoration: line-through; }
+    .price-save {
+      font-size: 10px;
+      background: #111;
+      color: #fff;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 3px;
+      letter-spacing: 0.3px;
+    }
+    .price-note { font-size: 11px; color: #aaa; margin-top: 4px; }
+
+    /* T-shirt SVG preview */
+    .tshirt-preview-wrap {
+      display: none;
+      background: #ebebeb;
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .tshirt-preview-wrap.on { display: block; }
+    .tshirt-svg-area {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.5;
+    }
+    .tshirt-svg-area svg {
+      width: 100%; height: 100%;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.1));
+    }
+    .design-on-shirt {
+      position: absolute;
+      top: 20%; left: 20%;
+      width: 60%; height: 60%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #designOnShirt {
+      width: 100%; height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+    .back-to-gallery-btn {
+      margin-top: 10px;
+      width: 100%;
+      padding: 10px;
+      background: white;
+      color: #888;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 11px;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .back-to-gallery-btn:hover { border-color: #111; color: #111; }
+
+    /* ── SECTION LABELS ── */
+    .section-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      color: #aaa;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    /* ── VARIANT SWATCHES ── */
+    .variant-swatches {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .variant-swatch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .variant-swatch img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid transparent;
+      transition: all 0.2s;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+    .variant-swatch:hover img { border-color: #999; }
+    .variant-swatch.sel img {
+      border-color: #111;
+      box-shadow: 0 0 0 2px #fff, 0 0 0 3px #111;
+    }
+    .variant-swatch span {
+      font-size: 9px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #aaa;
+    }
+    .variant-swatch.sel span { color: #111; }
+
+    /* ── FORM GROUPS ── */
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+    .req { color: #cc0000; }
+    .label-hint { font-weight: 400; color: #bbb; font-size: 10px; text-transform: none; letter-spacing: 0; }
+
+    .form-group input[type="text"],
+    .form-group select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #ddd;
+      border-radius: 5px;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      background: white;
+      color: #111;
+      transition: border-color 0.2s;
+      appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #111;
+    }
+
+    .select-wrap { position: relative; }
+    .select-wrap::after {
+      content: '›';
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%) rotate(90deg);
+      pointer-events: none;
+      color: #bbb;
+      font-size: 18px;
+    }
+    .select-wrap select { padding-right: 32px; }
+
+    /* ── PHOTO UPLOAD ── */
+    .upload-zone {
+      border: 1.5px dashed #ccc;
+      border-radius: 7px;
+      padding: 12px 16px;
+      text-align: center;
+      cursor: pointer;
+      background: white;
+      transition: all 0.2s;
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .upload-zone:hover { background: #fafafa; border-color: #111; }
+    .upload-zone.drag-over { background: #f5f5f5; border-color: #111; }
+    .upload-zone.has-photo { border-style: solid; border-color: #111; background: #fafafa; }
+    .upload-zone input[type="file"] { display: none; }
+
+    .upload-badge {
+      display: inline-block;
+      background: #111;
+      color: white;
+      font-size: 8px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 2px;
+      letter-spacing: 2px;
+      margin-bottom: 7px;
+    }
+    .upload-icon { font-size: 24px; margin-bottom: 5px; line-height: 1; }
+    .upload-title { font-size: 12px; font-weight: 600; color: #111; margin-bottom: 3px; }
+    .upload-sub { font-size: 10px; color: #bbb; }
+    .upload-ai-note { font-size: 10px; color: #999; margin-top: 5px; }
+
+    .photo-preview {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+    .photo-preview img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid #111;
+      flex-shrink: 0;
+    }
+    .photo-preview-info .name { font-size: 12px; font-weight: 600; color: #111; }
+    .photo-preview-info .sub { font-size: 10px; color: #aaa; margin-top: 2px; }
+    .photo-remove {
+      margin-left: auto;
+      background: none;
+      border: 1px solid #ddd;
+      color: #888;
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 10px;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .photo-remove:hover { border-color: #111; color: #111; }
+
+    /* ── GENERATE BUTTON ── */
+    .generate-btn {
+      width: 100%;
+      padding: 15px;
+      background: #111;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      margin-bottom: 10px;
+      font-family: 'Inter', sans-serif;
+      transition: background 0.2s;
+      text-transform: uppercase;
+    }
+    .generate-btn:hover:not(:disabled) { background: #333; }
+    .generate-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* ── LOADING ── */
+    .loading-area {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      background: #f7f7f7;
+      border-radius: 7px;
+      margin-bottom: 10px;
+    }
+    .loading-area.on { display: block; }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 12px;
+      border: 3px solid #e0e0e0;
+      border-top-color: #111;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-text { font-size: 12px; color: #888; line-height: 1.8; }
+    .loading-text strong { color: #111; font-weight: 600; }
+    .prog-track {
+      background: #e4e4e4;
+      border-radius: 20px;
+      height: 2px;
+      margin-top: 14px;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      background: #111;
+      border-radius: 20px;
+      width: 0%;
+      transition: width 1.2s ease;
+    }
+
+    /* ── CART BUTTON ── */
+    .cart-btn {
+      display: none;
+      width: 100%;
+      padding: 15px;
+      background: #111;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: background 0.2s;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .cart-btn.on { display: block; }
+    .cart-btn:hover { background: #333; }
+
+    /* ── FEEDBACK BOXES ── */
+    .error-box {
+      display: none;
+      background: #fafafa;
+      border: 1px solid #e0e0e0;
+      border-radius: 5px;
+      padding: 11px 14px;
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .error-box.on { display: block; border-color: #ddd; color: #c00; background: #fff8f8; }
+    .success-box {
+      display: none;
+      background: #f7f7f7;
+      border: 1px solid #e0e0e0;
+      border-radius: 5px;
+      padding: 11px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #111;
+      margin-bottom: 10px;
+      text-align: center;
+      letter-spacing: 0.2px;
+    }
+    .success-box.on { display: block; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 11px;
+      color: #ccc;
+      letter-spacing: 0.3px;
+      border-top: 1px solid #e8e8e8;
+      margin-top: 60px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .product-container { grid-template-columns: 1fr; gap: 24px; }
+      .product-gallery { position: static; }
+      header { padding: 14px 20px; }
+      header nav { display: none; }
+      .breadcrumb { padding: 10px 20px; }
+    }
+  /* ── SECTION AVIS — style Loox ────────────────────────────── */
+  .avis-section {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 56px 24px 72px;
+    border-top: 1px solid #f0f0f0;
+  }
+  .avis-header { margin-bottom: 32px; }
+  .avis-title {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin: 0 0 16px;
+  }
+  .avis-global {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .avis-score {
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -2px;
+  }
+  .avis-stars-big { font-size: 18px; color: #e53e3e; letter-spacing: 2px; }
+  .avis-count { font-size: 11px; color: #999; margin-top: 3px; }
+  .avis-bars { margin-bottom: 28px; }
+  .avis-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: #666;
+    margin-bottom: 4px;
+  }
+  .avis-bar-row span:first-child { width: 20px; text-align: right; }
+  .avis-bar-row span:last-child { width: 28px; }
+  .bar { flex: 1; height: 5px; background: #f0f0f0; border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; background: #111; border-radius: 3px; }
+
+  /* Grille masonry 4 colonnes — Chord Wear style */
+  .avis-grid {
+    columns: 4;
+    column-gap: 14px;
+  }
+  .avis-card {
+    break-inside: avoid;
+    display: inline-block;
+    width: 100%;
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .avis-card:hover {
+    box-shadow: 0 6px 20px rgba(0,0,0,0.09);
+    transform: translateY(-2px);
+  }
+  .avis-photo {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    object-position: center 30%;
+    display: block;
+  }
+  .avis-card-body { padding: 14px 16px 16px; }
+  .avis-card-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 3px;
+  }
+  .avis-name { font-size: 13px; font-weight: 700; color: #111; }
+  .avis-verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #2a7a3b;
+  }
+  .avis-verified-badge svg { width: 12px; height: 12px; fill: #2a7a3b; }
+  .avis-date { font-size: 11px; color: #aaa; margin-bottom: 8px; }
+  .avis-stars { font-size: 13px; color: #e53e3e; letter-spacing: 1px; margin-bottom: 8px; }
+  .avis-text {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #444;
+    margin: 0 0 10px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .avis-type {
+    padding-top: 10px;
+    border-top: 1px solid #f2f2f2;
+    font-size: 11px;
+    color: #999;
+  }
+  .avis-type span { color: #555; font-weight: 500; }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo" style="text-decoration:none;">CHAPITRE <span style="color:#cc1a1a">MOI</span></a>
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="index.html#how">Comment ça marche</a>
+    <a href="index.html#avis">Avis</a>
+    <a href="index.html#faq">FAQ</a>
+  </nav>
+</header>
+
+<div class="breadcrumb">
+  <a href="index.html">Accueil</a> / <a href="#">Collection Anniversaire</a> / Chapitre [Âge]
+</div>
+
+<div class="product-container">
+
+  <!-- ═══════════════════════ LEFT : GALLERY ═══════════════════════ -->
+  <div class="product-gallery">
+
+    <!-- Photo mockup (état par défaut) -->
+    <div id="galleryMain" class="gallery-main">
+      <img id="mainMockup" src="gallery_main.png" alt="T-shirt anniversaire Chapitre personnalisé">
+    </div>
+
+    <!-- T-shirt SVG (affiché après génération) -->
+    <div id="tshirtPreviewWrap" class="tshirt-preview-wrap">
+      <div class="tshirt-svg-area">
+        <svg viewBox="0 0 400 440" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="200" cy="435" rx="148" ry="7" fill="rgba(0,0,0,0.06)"/>
+          <!-- Corps du t-shirt -->
+          <path id="tshirtBody"
+            d="M 143,18 Q 200,62 257,18 L 302,8 L 396,58 L 370,110 L 298,82 L 298,418 L 102,418 L 102,82 L 30,110 L 4,58 L 98,8 Z"
+            fill="#ffffff" stroke="#ddd8d0" stroke-width="2"/>
+          <!-- Col -->
+          <path d="M 143,18 Q 200,66 257,18" fill="none" stroke="#ccc8c0" stroke-width="1.5"/>
+          <!-- Ombres légères -->
+          <path d="M 102,82 L 102,418" fill="none" stroke="rgba(0,0,0,0.04)" stroke-width="6"/>
+          <path d="M 298,82 L 298,418" fill="none" stroke="rgba(0,0,0,0.04)" stroke-width="6"/>
+        </svg>
+        <!-- Design généré par l'IA centré sur le t-shirt -->
+        <div class="design-on-shirt">
+          <img id="designOnShirt" src="" alt="Votre illustration personnalisée">
+        </div>
+      </div>
+      <button class="back-to-gallery-btn" onclick="backToGallery()">
+        ← Voir les photos du produit
+      </button>
+    </div>
+
+    <!-- Thumbnails -->
+    <div id="thumbRow" class="thumb-row">
+      <img class="thumb-img active" src="gallery_main.png" onclick="switchMockup(this,'gallery_main.png')" alt="Exemple personnalisé">
+      <img class="thumb-img" src="https://tempfile.aiquickdraw.com/images/1776434835110-6mefirtxxsc.png" onclick="switchMockup(this,'https://tempfile.aiquickdraw.com/images/1776434835110-6mefirtxxsc.png')" alt="Blanc - Sophie 30 ans">
+      <img class="thumb-img" src="https://tempfile.aiquickdraw.com/images/1776434882284-w43bz8g5hsk.png" onclick="switchMockup(this,'https://tempfile.aiquickdraw.com/images/1776434882284-w43bz8g5hsk.png')" alt="Gris - Sophie 30 ans">
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════ RIGHT : FORM ═══════════════════════ -->
+  <div class="product-form">
+
+
+    <h1 class="product-title">
+      Chapitre [Âge] — Magnifique depuis [Année]
+      <span class="product-title-sub">T-shirt anniversaire personnalisé · Illustration créée depuis sa photo</span>
+    </h1>
+
+    <div class="reviews-row">
+      <div class="stars">★★★★★</div>
+      <div class="review-count">568 avis</div>
+      <div class="in-stock">✓ En stock</div>
+    </div>
+
+    <div class="price-row">
+      <div class="price-line">
+        <span class="price">24,95 €</span>
+        <span class="price-orig">34,95 €</span>
+        <span class="price-save">−29%</span>
+      </div>
+      <div class="price-note">Livraison offerte dès 50 € · Expédié sous 3–5 jours</div>
+    </div>
+
+
+    <!-- ── VARIANT SELECTOR ── -->
+    <div class="section-label">Choisir votre variante</div>
+    <div class="variant-swatches">
+      <div class="variant-swatch sel" onclick="selectStyle(this,'blanc')" data-style="blanc" data-mockup="mockup_blanc.png">
+        <img src="mockup_blanc.png" alt="Blanc">
+        <span>Blanc</span>
+      </div>
+      <div class="variant-swatch" onclick="selectStyle(this,'gris')" data-style="gris" data-mockup="mockup_gris.png">
+        <img src="mockup_gris.png" alt="Gris">
+        <span>Gris</span>
+      </div>
+    </div>
+
+    <div class="section-label">Personnalisation</div>
+
+    <!-- ── PHOTO UPLOAD ── -->
+    <div class="form-group">
+      <label>
+        Photo de la personne
+        <span class="label-hint">(recommandé — pour créer son illustration unique)</span>
+      </label>
+      <div class="upload-zone" id="uploadZone"
+           onclick="document.getElementById('photoInput').click()"
+           ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event)">
+        <input type="file" id="photoInput" accept="image/*" onchange="onFileSelect(event)">
+
+        <div id="uploadEmpty">
+          <div class="upload-badge">Illustration IA</div>
+          <div class="upload-icon">↑</div>
+          <div class="upload-title">Glissez sa photo ici ou cliquez pour choisir</div>
+          <div class="upload-sub">JPG, PNG, WEBP · 10 Mo max</div>
+          <div class="upload-ai-note">L'IA transforme la vraie personne en illustration sur le t-shirt</div>
+        </div>
+
+        <div class="photo-preview" id="photoPreview">
+          <img id="photoThumb" src="" alt="">
+          <div class="photo-preview-info">
+            <div class="name">Photo chargée</div>
+            <div class="sub" id="photoName">—</div>
+            <div class="sub" id="uploadStatus" style="color:#999;margin-top:2px;">Upload en cours...</div>
+          </div>
+          <button class="photo-remove" onclick="removePhoto(event)">Retirer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PRÉNOM ── -->
+    <div class="form-group">
+      <label>Prénom à afficher <span class="req">*</span></label>
+      <input type="text" id="prenom" placeholder="Ex : Sophie" maxlength="14">
+    </div>
+
+    <!-- ── ANNÉE ── -->
+    <div class="form-group">
+      <label>Année de naissance <span class="req">*</span></label>
+      <div class="select-wrap">
+        <select id="annee">
+          <option value="">— Choisir l'année de naissance —</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- ── BOUTON GÉNÉRER ── -->
+    <button class="generate-btn" id="generateBtn" onclick="generateDesign()">
+      Créer mon illustration
+    </button>
+
+    <!-- ── LOADING ── -->
+    <div class="loading-area" id="loadingArea">
+      <div class="spinner"></div>
+      <div class="loading-text">
+        <strong id="loadingTitle">Création en cours...</strong><br>
+        <span id="loadingSteps">L'IA génère une illustration unique</span><br>
+        <span style="font-size:11px;color:#bbb;">Environ 20–40 secondes</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    </div>
+
+    <!-- ── FEEDBACK ── -->
+    <div class="error-box" id="errorBox"></div>
+    <div class="success-box" id="successBox">Illustration créée — regardez le t-shirt à gauche.</div>
+
+    <!-- ── PANIER ── -->
+    <button class="cart-btn" id="cartBtn">
+      Ajouter au panier — 24,95 €
+    </button>
+
+
+  </div>
+</div>
+
+<!-- ══ SECTION AVIS ══════════════════════════════════════════════ -->
+<section class="avis-section">
+  <div class="avis-header">
+    <h2 class="avis-title">Avis clients</h2>
+    <div class="avis-global">
+      <div class="avis-score">4.9</div>
+      <div>
+        <div class="avis-stars-big">★★★★★</div>
+        <div class="avis-count">Basé sur 568 avis</div>
+      </div>
+    </div>
+    <div class="avis-bars">
+      <div class="avis-bar-row"><span>5★</span><div class="bar"><div class="bar-fill" style="width:91%"></div></div><span>91%</span></div>
+      <div class="avis-bar-row"><span>4★</span><div class="bar"><div class="bar-fill" style="width:7%"></div></div><span>7%</span></div>
+      <div class="avis-bar-row"><span>3★</span><div class="bar"><div class="bar-fill" style="width:2%"></div></div><span>2%</span></div>
+      <div class="avis-bar-row"><span>2★</span><div class="bar"><div class="bar-fill" style="width:0%"></div></div><span>0%</span></div>
+      <div class="avis-bar-row"><span>1★</span><div class="bar"><div class="bar-fill" style="width:0%"></div></div><span>0%</span></div>
+    </div>
+  </div>
+
+  <div class="avis-grid">
+
+    <div class="avis-card">
+      <img src="avis/avis_lea_FINAL.png" alt="Avis Léa" class="avis-photo" loading="lazy">
+      <div class="avis-card-body">
+        <div class="avis-card-header">
+          <span class="avis-name">Léa M.</span>
+          <span class="avis-verified-badge"><svg viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>Vérifié</span>
+        </div>
+        <div class="avis-date">12/04/2026</div>
+        <div class="avis-stars">★★★★★</div>
+        <p class="avis-text">Trop contente ! Le portrait ressemble vraiment à ma sœur, elle a adoré. Je recommande à 100% !</p>
+        <div class="avis-type">T-shirt : <span>Gris · Taille S</span></div>
+      </div>
+    </div>
+
+    <div class="avis-card">
+      <img src="avis/avis_fatou_FINAL.png" alt="Avis Fatou" class="avis-photo" loading="lazy">
+      <div class="avis-card-body">
+        <div class="avis-card-header">
+          <span class="avis-name">Fatou D.</span>
+          <span class="avis-verified-badge"><svg viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>Vérifié</span>
+        </div>
+        <div class="avis-date">08/04/2026</div>
+        <div class="avis-stars">★★★★★</div>
+        <p class="avis-text">Cadeau parfait pour les 40 ans de mon amie ! Elle a pleuré de joie. Livraison rapide, emballage soigné.</p>
+        <div class="avis-type">T-shirt : <span>Blanc · Taille L</span></div>
+      </div>
+    </div>
+
+    <div class="avis-card">
+      <img src="avis/avis_nathalie_FINAL.png" alt="Avis Nathalie" class="avis-photo" loading="lazy">
+      <div class="avis-card-body">
+        <div class="avis-card-header">
+          <span class="avis-name">Nathalie B.</span>
+          <span class="avis-verified-badge"><svg viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>Vérifié</span>
+        </div>
+        <div class="avis-date">03/04/2026</div>
+        <div class="avis-stars">★★★★★</div>
+        <p class="avis-text">Mes filles m'ont offert ce t-shirt pour mes 55 ans. Le portrait est bluffant, toute la famille l'a reconnu !</p>
+        <div class="avis-type">T-shirt : <span>Blanc · Taille M</span></div>
+      </div>
+    </div>
+
+    <div class="avis-card">
+      <img src="avis/avis_sophie_FINAL.png" alt="Avis Sophie" class="avis-photo" loading="lazy">
+      <div class="avis-card-body">
+        <div class="avis-card-header">
+          <span class="avis-name">Sophie V.</span>
+          <span class="avis-verified-badge"><svg viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>Vérifié</span>
+        </div>
+        <div class="avis-date">29/03/2026</div>
+        <div class="avis-stars">★★★★★</div>
+        <p class="avis-text">Très satisfaite ! L'illustration ressemble vraiment à la personne. Super idée cadeau, je le recommande.</p>
+        <div class="avis-type">T-shirt : <span>Gris · Taille M</span></div>
+      </div>
+    </div>
+
+    <div class="avis-card">
+      <img src="avis/avis_isabelle_FINAL.png" alt="Avis Isabelle" class="avis-photo" loading="lazy">
+      <div class="avis-card-body">
+        <div class="avis-card-header">
+          <span class="avis-name">Isabelle C.</span>
+          <span class="avis-verified-badge"><svg viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>Vérifié</span>
+        </div>
+        <div class="avis-date">24/03/2026</div>
+        <div class="avis-stars">★★★★★</div>
+        <p class="avis-text">Commandé pour mes 52 ans, livré en 5 jours. Tout le monde voulait savoir où l'acheter !</p>
+        <div class="avis-type">T-shirt : <span>Blanc · Taille M</span></div>
+      </div>
+    </div>
+
+    <div class="avis-card">
+      <img src="avis/avis_christine_FINAL.png" alt="Avis Christine" class="avis-photo" loading="lazy">
+      <div class="avis-card-body">
+        <div class="avis-card-header">
+          <span class="avis-name">Christine L.</span>
+          <span class="avis-verified-badge"><svg viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>Vérifié</span>
+        </div>
+        <div class="avis-date">18/03/2026</div>
+        <div class="avis-stars">★★★★★</div>
+        <p class="avis-text">Offert à ma maman pour ses 50 ans. Elle était aux anges ! Qualité top, site simple à utiliser.</p>
+        <div class="avis-type">T-shirt : <span>Blanc · Taille L</span></div>
+      </div>
+    </div>
+
+    <div class="avis-card">
+      <img src="avis/avis_chloe_FINAL.png" alt="Avis Chloé" class="avis-photo" loading="lazy">
+      <div class="avis-card-body">
+        <div class="avis-card-header">
+          <span class="avis-name">Chloé R.</span>
+          <span class="avis-verified-badge"><svg viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>Vérifié</span>
+        </div>
+        <div class="avis-date">11/03/2026</div>
+        <div class="avis-stars">★★★★★</div>
+        <p class="avis-text">Super cadeau pour les 27 ans de ma meilleure amie. Elle n'en revenait pas ! On adore vraiment.</p>
+        <div class="avis-type">T-shirt : <span>Gris · Taille S</span></div>
+      </div>
+    </div>
+
+    <div class="avis-card">
+      <img src="avis/avis_celine_FINAL.png" alt="Avis Céline" class="avis-photo" loading="lazy">
+      <div class="avis-card-body">
+        <div class="avis-card-header">
+          <span class="avis-name">Céline P.</span>
+          <span class="avis-verified-badge"><svg viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>Vérifié</span>
+        </div>
+        <div class="avis-date">05/03/2026</div>
+        <div class="avis-stars">★★★★★</div>
+        <p class="avis-text">Mes amies m'ont fait la surprise ! Le portrait est ressemblant, le t-shirt très confortable. Inoubliable !</p>
+        <div class="avis-type">T-shirt : <span>Blanc · Taille M</span></div>
+      </div>
+    </div>
+
+    <div class="avis-card">
+      <img src="avis/avis_amandine_FINAL.png" alt="Avis Amandine" class="avis-photo" loading="lazy">
+      <div class="avis-card-body">
+        <div class="avis-card-header">
+          <span class="avis-name">Amandine F.</span>
+          <span class="avis-verified-badge"><svg viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>Vérifié</span>
+        </div>
+        <div class="avis-date">14/04/2026</div>
+        <div class="avis-stars">★★★★★</div>
+        <p class="avis-text">Cadeau de mes meilleures amies pour mes 40 ans ! Le portrait est incroyablement ressemblant. J'ai pleuré de joie !</p>
+        <div class="avis-type">T-shirt : <span>Blanc · Taille M</span></div>
+      </div>
+    </div>
+
+    <div class="avis-card">
+      <img src="avis/avis_martine_FINAL.png" alt="Avis Martine" class="avis-photo" loading="lazy">
+      <div class="avis-card-body">
+        <div class="avis-card-header">
+          <span class="avis-name">Martine D.</span>
+          <span class="avis-verified-badge"><svg viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>Vérifié</span>
+        </div>
+        <div class="avis-date">09/04/2026</div>
+        <div class="avis-stars">★★★★★</div>
+        <p class="avis-text">Un cadeau unique pour mes 60 ans ! Ma fille me l'a offert et j'adore le rendu de l'illustration. Vraiment magique.</p>
+        <div class="avis-type">T-shirt : <span>Blanc · Taille L</span></div>
+      </div>
+    </div>
+
+    <div class="avis-card">
+      <img src="avis/avis_emma_FINAL.png" alt="Avis Emma" class="avis-photo" loading="lazy">
+      <div class="avis-card-body">
+        <div class="avis-card-header">
+          <span class="avis-name">Emma T.</span>
+          <span class="avis-verified-badge"><svg viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>Vérifié</span>
+        </div>
+        <div class="avis-date">03/04/2026</div>
+        <div class="avis-stars">★★★★★</div>
+        <p class="avis-text">Trop belle l'idée ! J'ai reçu ça pour mes 25 ans, le portrait est stylé. Je le porte tout le temps maintenant.</p>
+        <div class="avis-type">T-shirt : <span>Gris · Taille XS</span></div>
+      </div>
+    </div>
+
+    <div class="avis-card">
+      <img src="avis/avis_valerie_FINAL.png" alt="Avis Valérie" class="avis-photo" loading="lazy">
+      <div class="avis-card-body">
+        <div class="avis-card-header">
+          <span class="avis-name">Valérie M.</span>
+          <span class="avis-verified-badge"><svg viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>Vérifié</span>
+        </div>
+        <div class="avis-date">28/03/2026</div>
+        <div class="avis-stars">★★★★★</div>
+        <p class="avis-text">Pour mes 50 printemps, mes collègues ont eu l'idée géniale. Le portrait me ressemble vraiment. Qualité parfaite !</p>
+        <div class="avis-type">T-shirt : <span>Blanc · Taille M</span></div>
+      </div>
+    </div>
+
+    <div class="avis-card">
+      <img src="avis/avis_pauline_FINAL.png" alt="Avis Pauline" class="avis-photo" loading="lazy">
+      <div class="avis-card-body">
+        <div class="avis-card-header">
+          <span class="avis-name">Pauline R.</span>
+          <span class="avis-verified-badge"><svg viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>Vérifié</span>
+        </div>
+        <div class="avis-date">22/03/2026</div>
+        <div class="avis-stars">★★★★★</div>
+        <p class="avis-text">35 ans fêtés avec style ! Mon amie m'a commandé ce t-shirt et je l'adore. L'illustration est magnifique.</p>
+        <div class="avis-type">T-shirt : <span>Gris · Taille S</span></div>
+      </div>
+    </div>
+
+    <div class="avis-card">
+      <img src="avis/avis_sylvie_FINAL.png" alt="Avis Sylvie" class="avis-photo" loading="lazy">
+      <div class="avis-card-body">
+        <div class="avis-card-header">
+          <span class="avis-name">Sylvie G.</span>
+          <span class="avis-verified-badge"><svg viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>Vérifié</span>
+        </div>
+        <div class="avis-date">16/03/2026</div>
+        <div class="avis-stars">★★★★★</div>
+        <p class="avis-text">Mes enfants m'ont offert ça pour mes 60 ans. Bouleversée par la ressemblance du portrait. Merci infiniment !</p>
+        <div class="avis-type">T-shirt : <span>Blanc · Taille L</span></div>
+      </div>
+    </div>
+
+    <div class="avis-card">
+      <img src="avis/avis_anne_FINAL.png" alt="Avis Anne" class="avis-photo" loading="lazy">
+      <div class="avis-card-body">
+        <div class="avis-card-header">
+          <span class="avis-name">Anne-Sophie L.</span>
+          <span class="avis-verified-badge"><svg viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>Vérifié</span>
+        </div>
+        <div class="avis-date">08/03/2026</div>
+        <div class="avis-stars">★★★★★</div>
+        <p class="avis-text">Super cadeau pour mes 45 ans ! Livraison rapide, qualité top. Le portrait IA est bluffant, tout le monde me reconnaît.</p>
+        <div class="avis-type">T-shirt : <span>Blanc · Taille M</span></div>
+      </div>
+    </div>
+
+    <div class="avis-card">
+      <img src="avis/avis_alice_FINAL.png" alt="Avis Alice" class="avis-photo" loading="lazy">
+      <div class="avis-card-body">
+        <div class="avis-card-header">
+          <span class="avis-name">Alice B.</span>
+          <span class="avis-verified-badge"><svg viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>Vérifié</span>
+        </div>
+        <div class="avis-date">01/03/2026</div>
+        <div class="avis-stars">★★★★★</div>
+        <p class="avis-text">Mes 30 ans célébrés avec ce t-shirt unique ! L'illustration est superbe, le tissu doux. Je recommande à 100% !</p>
+        <div class="avis-type">T-shirt : <span>Gris · Taille S</span></div>
+      </div>
+    </div>
+
+    <div class="avis-card">
+      <img src="avis/avis_brigitte_FINAL.png" alt="Avis Brigitte" class="avis-photo" loading="lazy">
+      <div class="avis-card-body">
+        <div class="avis-card-header">
+          <span class="avis-name">Brigitte N.</span>
+          <span class="avis-verified-badge"><svg viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>Vérifié</span>
+        </div>
+        <div class="avis-date">20/02/2026</div>
+        <div class="avis-stars">★★★★★</div>
+        <p class="avis-text">Mes petits-enfants m'ont offert ça pour mes 70 ans. Que c'est beau ! Le portrait est si ressemblant. Quelle émotion !</p>
+        <div class="avis-type">T-shirt : <span>Blanc · Taille XL</span></div>
+      </div>
+    </div>
+
+    <div class="avis-card">
+      <img src="avis/avis_marie_FINAL.png" alt="Avis Marie" class="avis-photo" loading="lazy">
+      <div class="avis-card-body">
+        <div class="avis-card-header">
+          <span class="avis-name">Marie-Claire V.</span>
+          <span class="avis-verified-badge"><svg viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>Vérifié</span>
+        </div>
+        <div class="avis-date">12/02/2026</div>
+        <div class="avis-stars">★★★★★</div>
+        <p class="avis-text">Cadeau surprise de ma famille pour mes 55 ans. L'illustration est artistique et ressemblante. Je l'adore du fond du cœur !</p>
+        <div class="avis-type">T-shirt : <span>Blanc · Taille M</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  © 2026 Fabuleuse Store — T-shirts personnalisés anniversaire femme · Illustration IA unique
+</footer>
+
+<script>
+  let selectedSil = 'Slim';
+  let selectedStyle = 'blanc';
+  let mockupPublicUrls = {}; // URLs catbox des mockups vides (chargées au démarrage)
+
+  // Charger les URLs des mockups pré-uploadés
+  fetch('/api/mockup-urls').then(r => r.json()).then(data => {
+    mockupPublicUrls = data;
+    const count = Object.keys(data).length;
+    if (count > 0) console.log('Mockups prêts:', count);
+  }).catch(() => {});
+  let uploadedPhotoUrl = null;
+  let uploadPromise = null;
+  let photoSelected = false;
+
+  // ── Remplir le sélecteur d'années ──
+  (function fillYears() {
+    const sel = document.getElementById('annee');
+    const now = new Date().getFullYear();
+    for (let y = 2006; y >= 1955; y--) {
+      const age = now - y;
+      const opt = document.createElement('option');
+      opt.value = y;
+      opt.textContent = `${y}  —  ${age} ans`;
+      // TOP 1 : 50 ans = 1976 (le plus offert selon Bible de Production)
+      if (y === 1976) opt.selected = true;
+      sel.appendChild(opt);
+    }
+  })();
+
+  // ── Galerie ──
+  function switchMockup(el, src) {
+    const main = document.getElementById('mainMockup');
+    main.style.opacity = '0';
+    setTimeout(() => { main.src = src; main.style.opacity = '1'; }, 150);
+    document.querySelectorAll('.thumb-img').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // ── Sélection variante ──
+  function selectStyle(card, style) {
+    document.querySelectorAll('.variant-swatch').forEach(c => c.classList.remove('sel'));
+    card.classList.add('sel');
+    selectedStyle = style;
+    // Switcher l'image principale vers l'exemple du bon coloris
+    const exampleOrder = ['blanc','gris'];
+    const idx = exampleOrder.indexOf(style);
+    if (idx !== -1) {
+      const thumbs = document.querySelectorAll('.thumb-img');
+      const exampleSrc = thumbs[idx] ? thumbs[idx].src : null;
+      if (exampleSrc) {
+        const main = document.getElementById('mainMockup');
+        main.style.opacity = '0';
+        setTimeout(() => { main.src = exampleSrc; main.style.opacity = '1'; }, 150);
+        thumbs.forEach(t => t.classList.remove('active'));
+        thumbs[idx].classList.add('active');
+      }
+    }
+  }
+
+  // ── Upload photo ──
+  function onDragOver(e) { e.preventDefault(); document.getElementById('uploadZone').classList.add('drag-over'); }
+  function onDragLeave() { document.getElementById('uploadZone').classList.remove('drag-over'); }
+  function onDrop(e) {
+    e.preventDefault();
+    document.getElementById('uploadZone').classList.remove('drag-over');
+    const file = e.dataTransfer.files[0];
+    if (file) handlePhoto(file);
+  }
+  function onFileSelect(e) {
+    const file = e.target.files[0];
+    if (file) handlePhoto(file);
+  }
+
+  function setUploadStatus(text, color) {
+    const el = document.getElementById('uploadStatus');
+    if (el) { el.textContent = text; el.style.color = color || '#c8a96e'; }
+  }
+
+  function handlePhoto(file) {
+    photoSelected = true;
+    uploadedPhotoUrl = null;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      document.getElementById('photoThumb').src = ev.target.result;
+      document.getElementById('photoName').textContent = file.name + ' · ' + (file.size / 1024).toFixed(0) + ' Ko';
+      document.getElementById('uploadEmpty').style.display = 'none';
+      document.getElementById('photoPreview').style.display = 'flex';
+      document.getElementById('uploadZone').classList.add('has-photo');
+    };
+    reader.readAsDataURL(file);
+    setUploadStatus('⏳ Upload en cours...', '#c8a96e');
+    const formData = new FormData();
+    formData.append('photo', file);
+    uploadPromise = fetch('/api/upload', { method: 'POST', body: formData })
+      .then(r => r.json())
+      .then(data => {
+        if (data.url) {
+          uploadedPhotoUrl = data.url;
+          setUploadStatus('✅ Photo prête pour la génération', '#166534');
+        } else {
+          setUploadStatus('Upload échoué — génération sans photo', '#dc2626');
+          photoSelected = false;
+        }
+      })
+      .catch(e => {
+        setUploadStatus('Upload échoué : ' + e.message, '#dc2626');
+        photoSelected = false;
+      });
+  }
+
+  function removePhoto(e) {
+    e.stopPropagation();
+    uploadedPhotoUrl = null;
+    uploadPromise = null;
+    photoSelected = false;
+    document.getElementById('photoInput').value = '';
+    document.getElementById('photoThumb').src = '';
+    document.getElementById('uploadEmpty').style.display = 'block';
+    document.getElementById('photoPreview').style.display = 'none';
+    document.getElementById('uploadZone').classList.remove('has-photo');
+  }
+
+  // ── Génération ──
+  async function generateDesign() {
+    const prenom = document.getElementById('prenom').value.trim();
+    const annee  = document.getElementById('annee').value;
+
+    if (!prenom) { alert('Veuillez saisir un prénom !'); return; }
+    if (!annee)  { alert('Veuillez choisir une année de naissance !'); return; }
+
+    // Attendre l'upload si en cours
+    if (photoSelected && !uploadedPhotoUrl && uploadPromise) {
+      document.getElementById('generateBtn').disabled = true;
+      document.getElementById('generateBtn').textContent = 'Attente de l\'upload...';
+      try { await uploadPromise; } catch {}
+    }
+
+    const hasPhoto  = !!uploadedPhotoUrl;
+    const age       = new Date().getFullYear() - parseInt(annee);
+    const prenomScript = prenom.charAt(0).toUpperCase() + prenom.slice(1).toLowerCase();
+
+    const photoInstr = hasPhoto
+      ? `The reference photo shows the birthday person — you MUST faithfully reproduce her exact face shape, facial features, hair color, hair length, hair style, skin tone, and any visible accessories (earrings, glasses, etc). Do NOT idealize, slim down, or beautify her features. The illustrated portrait must be immediately recognizable as the same person by her friends and family.`
+      : `Use a stylized bust portrait of an elegant French woman.`;
+
+    const printRealism = `CRITICAL PRINT REALISM: The entire design (text, portrait, lips) must appear PHYSICALLY PRINTED onto the cotton fabric — NOT floating on top, NOT digitally overlaid. The ink must follow every wrinkle, fold, and crease of the fabric. Where the fabric bends, the design bends with it. Where there are shadows on the fabric, the design gets darker too. The print should show subtle cotton texture bleeding through the ink.`;
+
+    const mockupCompo = `T-shirt product photography: flat lay top-down view on white marble surface. Styling elements: gold satin ribbon bows, eucalyptus branch, pink peony flowers in full bloom, pink petals scattered, small white gift box with gold ribbon, gold confetti dots. Soft diffused natural light. Clean bright feminine aesthetic. Canon EOS R5, 50mm f/2.8, ISO 100. 8K resolution, photorealistic.`;
+
+    const tshirtColor = selectedStyle === 'blanc' ? 'WHITE' : 'HEATHER GREY';
+
+    const prompt =
+`${photoInstr}
+
+${mockupCompo}
+
+PRINTED ON THE ${tshirtColor} T-SHIRT:
+1. "Chapitre" in elegant BLACK cursive script, centered at top
+2. Massive bold BLACK "${age}" in ultra-heavy condensed font, center
+3. Red lips kiss mark (vivid #cc1a1a) overlapping bottom-right of the number
+4. Bust portrait of the birthday person — FULL COLOR semi-realistic fashion illustration, warm natural skin tones, colorful hair, warm expression, faithful to face reference. The portrait MUST show the face, neck AND shoulders — never just a raw floating face crop. The bottom of the portrait fades out softly or ends at the chest level with a clean illustrated finish. NOT black and white, NOT line art, NOT monochrome
+5. "${prenomScript}" in BLACK cursive script next to portrait
+6. "Magnifique depuis" in smaller BLACK cursive below
+7. "${annee}" in massive bold BLACK condensed font at bottom
+
+${printRealism}`;
+
+    // UI
+    document.getElementById('generateBtn').disabled = true;
+    document.getElementById('generateBtn').textContent = 'Génération en cours...';
+    document.getElementById('loadingArea').classList.add('on');
+    document.getElementById('loadingTitle').textContent = hasPhoto
+      ? 'Transformation en illustration...'
+      : 'Création de l\'illustration...';
+    document.getElementById('loadingSteps').textContent = hasPhoto
+      ? 'L\'IA analyse votre photo et crée l\'illustration'
+      : 'L\'IA génère une illustration fashion unique';
+    document.getElementById('progFill').style.width = '0%';
+    document.getElementById('errorBox').classList.remove('on');
+    document.getElementById('successBox').classList.remove('on');
+    document.getElementById('cartBtn').classList.remove('on');
+
+    let progress = 0;
+    const pInterval = setInterval(() => {
+      progress = Math.min(progress + Math.random() * 2.5, 88);
+      document.getElementById('progFill').style.width = progress + '%';
+    }, 1200);
+
+    try {
+      // image_input = [mockup (style ref), photo client (face ref)]
+      // Le mockup passe en premier → Nanobanana l'utilise comme référence de style/composition
+      const imageInputs = [];
+      const mockupUrl = mockupPublicUrls[selectedStyle];
+      if (mockupUrl) imageInputs.push(mockupUrl);
+      if (hasPhoto && uploadedPhotoUrl) imageInputs.push(uploadedPhotoUrl);
+
+      const resp = await fetch('/api/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          prompt,
+          image_input: imageInputs,
+          aspect_ratio: '1:1',
+          resolution: '1K'
+        })
+      });
+
+      const data = await resp.json();
+
+      if (data.imageUrl) {
+        document.getElementById('progFill').style.width = '100%';
+        await new Promise(r => setTimeout(r, 400));
+
+        // Afficher l'illustration générée comme image principale
+        const main = document.getElementById('mainMockup');
+        main.style.opacity = '0';
+        setTimeout(() => { main.src = data.imageUrl; main.style.opacity = '1'; }, 150);
+
+        // Ajouter en première miniature
+        const firstThumb = document.querySelector('.thumb-img');
+        if (firstThumb) {
+          firstThumb.src = data.imageUrl;
+          document.querySelectorAll('.thumb-img').forEach(t => t.classList.remove('active'));
+          firstThumb.classList.add('active');
+        }
+
+        document.getElementById('successBox').classList.add('on');
+        document.getElementById('cartBtn').classList.add('on');
+        document.getElementById('generateBtn').textContent = 'Régénérer';
+      } else {
+        throw new Error(data.error || data.msg || 'Erreur inconnue');
+      }
+    } catch (e) {
+      const msg = e.message || '';
+      const errBox = document.getElementById('errorBox');
+      if (msg.toLowerCase().includes('public figure') || msg.toLowerCase().includes('prominent')) {
+        errBox.innerHTML = 'La photo contient une personnalité publique reconnue par l\'IA.<br><strong>Solution :</strong> Utilisez une photo personnelle (amie, sœur, collègue) — pas une célébrité.';
+      } else {
+        errBox.textContent = 'Erreur : ' + msg;
+      }
+      errBox.classList.add('on');
+      document.getElementById('generateBtn').textContent = 'Réessayer';
+    }
+
+    clearInterval(pInterval);
+    document.getElementById('loadingArea').classList.remove('on');
+    document.getElementById('generateBtn').disabled = false;
+  }
+</script>
+
+</body>
+</html>
