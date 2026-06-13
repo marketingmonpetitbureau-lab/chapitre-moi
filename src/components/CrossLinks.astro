@@ -1,0 +1,20 @@
+---
+import ProductCard from './ProductCard.astro';
+
+export interface Props {
+  title?: string;
+  pages: { slug: string; label: string; wash?: string }[];
+}
+const { title = 'Vous aimerez aussi', pages } = Astro.props;
+---
+
+<section class="section border-t border-line">
+  <div class="container-site">
+    <h2 class="font-display text-display-md text-encre mb-8">{title}</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {pages.slice(0, 3).map(page => (
+        <ProductCard slug={page.slug} label={page.label} wash={page.wash} />
+      ))}
+    </div>
+  </div>
+</section>

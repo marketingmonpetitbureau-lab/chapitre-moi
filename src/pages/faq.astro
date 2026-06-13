@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import FAQ from '../components/FAQ.astro';
+const faq = [
+  { q: 'Comment fonctionne JeLuiOffre ?', a: "Envoyez une photo, choisissez votre style (aquarelle, illustration, minimaliste), recevez un aperçu gratuit sous 24h. Si l'œuvre vous plaît, commandez-la en poster, toile ou digital." },
+  { q: "L'œuvre est-elle créée par une IA ?", a: "Oui, par une IA artistique de dernière génération. Chaque œuvre est ensuite vérifiée et ajustée par nos artistes." },
+  { q: 'Quelle photo envoyer ?', a: "Photo nette, bien éclairée, visages visibles. Smartphone récent suffisant. JPG, PNG ou HEIC, max 8 Mo." },
+  { q: "L'aperçu est-il vraiment gratuit ?", a: "Oui, 100% gratuit et sans engagement." },
+  { q: 'Quels formats sont disponibles ?', a: "Digital HD, poster papier premium (A4, A3, 50×70 cm), toile canvas (30×20 à 90×60 cm). Digitale offerte avec tout support physique." },
+  { q: 'Délai de livraison ?', a: "Aperçu 24h. Après validation : digital immédiat, poster/toile 5-9 jours ouvrés. Express +9,95 € : 3-5 jours." },
+  { q: 'Puis-je ajouter du texte ?', a: "Oui : prénoms, date, message. Deux emplacements avec choix police et couleur." },
+  { q: 'Et si le résultat ne me plaît pas ?', a: "Retouches gratuites illimitées. Si le résultat ne convient toujours pas, vous ne payez rien." },
+  { q: 'Portraits d\'animaux ?', a: "Oui ! Chiens, chats, tous compagnons. Aucun supplément animal — même tarif que les humains." },
+  { q: 'Comment payez-vous ?', a: "Après validation de l'aperçu, par lien de paiement sécurisé par email. CB et PayPal." },
+];
+---
+<BaseLayout title="FAQ — JeLuiOffre" description="Toutes les réponses à vos questions sur JeLuiOffre.">
+  <Breadcrumb items={[{ label: 'FAQ' }]} />
+  <section class="container-site py-12"><h1 class="font-display text-display-xl text-encre mb-4">Questions fréquentes</h1></section>
+  <FAQ items={faq} title="Toutes nos réponses" />
+</BaseLayout>

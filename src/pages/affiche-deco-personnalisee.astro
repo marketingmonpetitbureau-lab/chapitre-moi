@@ -1,0 +1,24 @@
+---
+import ProductLayout from '../layouts/ProductLayout.astro';
+import { ALL_PAGES } from '../data/all-pages.js';
+const page = ALL_PAGES['/affiche-deco-personnalisee'];
+---
+<ProductLayout
+  slug="/affiche-deco-personnalisee"
+  title={page.title}
+  description={page.metaDesc}
+  h1={page.h1}
+  wash={page.wash || ''}
+  pillarSlug="/affiche-personnalisee"
+  intro={page.intro || ''}
+  secondaryKws={page.secondaryKws || []}
+  faq={page.faq || []}
+  isDigital={false}
+  noAnimalSurcharge={false}
+  configuratorDefaults={page.configuratorDefaults || { text1: 'ex : un prénom', text2: 'ex : une date' }}
+  crossLinks={[
+    { slug: '/affiche-personnalisee-prenom', label: 'Affiche prénom', wash: '' },
+    { slug: '/cadeau-personnalise-photo', label: 'Cadeau photo', wash: '' },
+    { slug: '/cadeau-derniere-minute', label: 'Cadeau dernière minute', wash: '' },
+  ]}
+/>

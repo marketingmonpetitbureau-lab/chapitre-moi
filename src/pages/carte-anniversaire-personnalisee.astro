@@ -1,0 +1,24 @@
+---
+import ProductLayout from '../layouts/ProductLayout.astro';
+import { ALL_PAGES } from '../data/all-pages.js';
+const page = ALL_PAGES['/carte-anniversaire-personnalisee'];
+---
+<ProductLayout
+  slug="/carte-anniversaire-personnalisee"
+  title={page.title}
+  description={page.metaDesc}
+  h1={page.h1}
+  wash={page.wash || ''}
+  pillarSlug="/cadeau-anniversaire-personnalise"
+  intro={page.intro || ''}
+  secondaryKws={page.secondaryKws || []}
+  faq={page.faq || []}
+  isDigital={true}
+  noAnimalSurcharge={false}
+  configuratorDefaults={page.configuratorDefaults || { text1: 'ex : un prénom', text2: 'ex : une date' }}
+  crossLinks={[
+    { slug: '/cadeau-anniversaire-maman', label: 'Cadeau maman', wash: 'ocre' },
+    { slug: '/cadeau-personnalise-femme', label: 'Cadeau femme', wash: 'ocre' },
+    { slug: '/cadeau-mamie-personnalise', label: 'Cadeau mamie', wash: 'ocre' },
+  ]}
+/>

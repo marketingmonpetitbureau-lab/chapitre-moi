@@ -1,3 +1,26 @@
+# Dependencies
 node_modules/
-nul
+
+# Astro build output
+dist/
+.astro/
+
+# Environment
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Logs
 *.log
+npm-debug.log*
+
+# Temp scripts
+create-pages.js
+create-utils.js

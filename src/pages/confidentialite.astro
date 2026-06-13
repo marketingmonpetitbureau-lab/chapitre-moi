@@ -1,0 +1,164 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+<BaseLayout title="Politique de confidentialité — JeLuiOffre" description="Politique de confidentialité de JeLuiOffre.">
+  <Breadcrumb items={[{ label: 'Politique de confidentialité' }]} />
+  <section class="container-site py-12 md:py-16">
+    <div class="max-w-3xl mx-auto">
+      <h1 class="font-display text-display-xl text-encre mb-4">Politique de confidentialité</h1>
+      <p class="text-body-sm text-muted mb-10">Dernière mise à jour : 12 juin 2026. Conforme au Règlement Général sur la Protection des Données (RGPD — UE 2016/679).</p>
+
+      <div class="space-y-10 text-body-sm text-muted leading-relaxed">
+
+        <!-- 1 -->
+        <div>
+          <h2 class="font-display text-display-sm text-encre mb-3">1. Responsable du traitement</h2>
+          <p>Le responsable du traitement des données personnelles collectées sur le site <strong class="text-encre">jeluioffre.com</strong> est :</p>
+          <ul class="mt-3 space-y-1 pl-4 list-disc">
+            <li><strong class="text-encre">JeLuiOffre</strong>, micro-entreprise</li>
+            <li>SIRET : en cours d'immatriculation</li>
+            <li>Email de contact : <a href="mailto:bonjour@jeluioffre.com" class="text-framboise hover:text-framboise-dark">bonjour@jeluioffre.com</a></li>
+          </ul>
+        </div>
+
+        <!-- 2 -->
+        <div>
+          <h2 class="font-display text-display-sm text-encre mb-3">2. Données collectées</h2>
+          <p>Dans le cadre de son activité, JeLuiOffre est amenée à collecter et traiter les données personnelles suivantes :</p>
+          <div class="mt-4 overflow-x-auto">
+            <table class="w-full text-body-sm border border-line rounded-lg overflow-hidden">
+              <thead class="bg-wash-rose">
+                <tr>
+                  <th class="text-left p-3 text-encre font-medium">Donnée</th>
+                  <th class="text-left p-3 text-encre font-medium">Finalité</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-line">
+                <tr>
+                  <td class="p-3">Nom et prénom</td>
+                  <td class="p-3">Identification du client, personnalisation de l'œuvre, gestion de la commande</td>
+                </tr>
+                <tr>
+                  <td class="p-3">Adresse email</td>
+                  <td class="p-3">Communication (envoi de l'aperçu, du lien de paiement, du fichier digital), suivi de commande</td>
+                </tr>
+                <tr>
+                  <td class="p-3">Adresse postale</td>
+                  <td class="p-3">Livraison des supports physiques (poster, toile)</td>
+                </tr>
+                <tr>
+                  <td class="p-3">Photographies</td>
+                  <td class="p-3">Création de l'œuvre d'art personnalisée</td>
+                </tr>
+                <tr>
+                  <td class="p-3">Données de navigation</td>
+                  <td class="p-3">Amélioration du site, statistiques anonymisées</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-3">Nous ne collectons aucune donnée bancaire. Les paiements sont traités directement par notre prestataire de paiement sécurisé.</p>
+        </div>
+
+        <!-- 3 -->
+        <div>
+          <h2 class="font-display text-display-sm text-encre mb-3">3. Finalités du traitement</h2>
+          <p>Les données personnelles collectées sont utilisées exclusivement pour :</p>
+          <ul class="mt-3 space-y-1 pl-4 list-disc">
+            <li>La réalisation et la livraison des commandes (création de l'œuvre, impression, expédition)</li>
+            <li>La communication liée à la commande (aperçu, validation, suivi de livraison)</li>
+            <li>La gestion des demandes de contact et du service client</li>
+            <li>L'amélioration de nos services et du site web</li>
+            <li>L'envoi de communications commerciales (uniquement avec consentement préalable)</li>
+          </ul>
+        </div>
+
+        <!-- 4 -->
+        <div>
+          <h2 class="font-display text-display-sm text-encre mb-3">4. Base légale du traitement</h2>
+          <p>Le traitement des données repose sur les bases légales suivantes :</p>
+          <ul class="mt-3 space-y-1 pl-4 list-disc">
+            <li><strong class="text-encre">Exécution d'un contrat</strong> : les données nécessaires à la réalisation et à la livraison de la commande.</li>
+            <li><strong class="text-encre">Consentement</strong> : les photographies transmises par le Client, ainsi que l'envoi éventuel de communications commerciales.</li>
+            <li><strong class="text-encre">Intérêt légitime</strong> : l'amélioration de nos services et la prévention de la fraude.</li>
+          </ul>
+        </div>
+
+        <!-- 5 -->
+        <div>
+          <h2 class="font-display text-display-sm text-encre mb-3">5. Durée de conservation</h2>
+          <p>Les données personnelles sont conservées pendant les durées suivantes :</p>
+          <ul class="mt-3 space-y-1 pl-4 list-disc">
+            <li><strong class="text-encre">Données clients</strong> (nom, email, adresse) : 3 ans à compter de la dernière commande ou du dernier contact.</li>
+            <li><strong class="text-encre">Photographies</strong> : supprimées dans un délai de 30 jours après la livraison définitive de la commande, sauf accord du Client pour une conservation plus longue.</li>
+            <li><strong class="text-encre">Données de navigation / cookies</strong> : 13 mois maximum conformément aux recommandations de la CNIL.</li>
+            <li><strong class="text-encre">Données de facturation</strong> : 10 ans conformément aux obligations comptables légales.</li>
+          </ul>
+        </div>
+
+        <!-- 6 -->
+        <div>
+          <h2 class="font-display text-display-sm text-encre mb-3">6. Vos droits</h2>
+          <p>Conformément au RGPD, vous disposez des droits suivants sur vos données personnelles :</p>
+          <ul class="mt-3 space-y-1 pl-4 list-disc">
+            <li><strong class="text-encre">Droit d'accès</strong> : obtenir la confirmation que vos données sont traitées et en recevoir une copie.</li>
+            <li><strong class="text-encre">Droit de rectification</strong> : demander la correction de données inexactes ou incomplètes.</li>
+            <li><strong class="text-encre">Droit à l'effacement</strong> : demander la suppression de vos données personnelles.</li>
+            <li><strong class="text-encre">Droit à la portabilité</strong> : recevoir vos données dans un format structuré et couramment utilisé.</li>
+            <li><strong class="text-encre">Droit d'opposition</strong> : vous opposer au traitement de vos données pour des raisons tenant à votre situation particulière.</li>
+            <li><strong class="text-encre">Droit à la limitation</strong> : demander la limitation du traitement dans certains cas.</li>
+          </ul>
+          <p class="mt-3">Pour exercer l'un de ces droits, contactez-nous par email à <a href="mailto:bonjour@jeluioffre.com" class="text-framboise hover:text-framboise-dark">bonjour@jeluioffre.com</a>. Nous nous engageons à répondre dans un délai d'un mois.</p>
+          <p class="mt-3">Si vous estimez que vos droits ne sont pas respectés, vous pouvez introduire une réclamation auprès de la <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer" class="text-framboise hover:text-framboise-dark">CNIL</a> (Commission Nationale de l'Informatique et des Libertés).</p>
+        </div>
+
+        <!-- 7 -->
+        <div>
+          <h2 class="font-display text-display-sm text-encre mb-3">7. Cookies</h2>
+          <p>Le site jeluioffre.com utilise des cookies pour :</p>
+          <ul class="mt-3 space-y-1 pl-4 list-disc">
+            <li><strong class="text-encre">Cookies essentiels</strong> : nécessaires au fonctionnement du site (gestion de session, préférences).</li>
+            <li><strong class="text-encre">Cookies analytiques</strong> : mesure d'audience anonymisée pour améliorer le site (ex. : nombre de visiteurs, pages les plus consultées).</li>
+          </ul>
+          <p class="mt-3">Vous pouvez à tout moment paramétrer votre navigateur pour accepter ou refuser les cookies. Le refus des cookies essentiels peut affecter le fonctionnement du site.</p>
+        </div>
+
+        <!-- 8 -->
+        <div>
+          <h2 class="font-display text-display-sm text-encre mb-3">8. Sous-traitants et tiers</h2>
+          <p>Dans le cadre de son activité, JeLuiOffre peut être amenée à partager certaines données avec des sous-traitants de confiance :</p>
+          <ul class="mt-3 space-y-1 pl-4 list-disc">
+            <li><strong class="text-encre">Prestataire de paiement</strong> : pour le traitement sécurisé des transactions (aucune donnée bancaire n'est stockée par JeLuiOffre).</li>
+            <li><strong class="text-encre">Imprimeur partenaire</strong> : pour l'impression et l'expédition des supports physiques (transmission de l'adresse de livraison et du fichier d'impression uniquement).</li>
+            <li><strong class="text-encre">Service d'hébergement</strong> : pour l'hébergement du site web.</li>
+            <li><strong class="text-encre">Service d'emailing</strong> : pour l'envoi des emails transactionnels et, le cas échéant, des communications commerciales.</li>
+          </ul>
+          <p class="mt-3">Chaque sous-traitant est contractuellement tenu de respecter la confidentialité des données et de les traiter uniquement conformément aux finalités définies par JeLuiOffre. Aucune donnée n'est vendue à des tiers.</p>
+        </div>
+
+        <!-- 9 -->
+        <div>
+          <h2 class="font-display text-display-sm text-encre mb-3">9. Sécurité des données</h2>
+          <p>JeLuiOffre met en œuvre les mesures techniques et organisationnelles appropriées pour garantir la sécurité et la confidentialité des données personnelles, notamment :</p>
+          <ul class="mt-3 space-y-1 pl-4 list-disc">
+            <li>Connexion sécurisée via HTTPS (chiffrement SSL/TLS)</li>
+            <li>Accès restreint aux données personnelles au seul personnel autorisé</li>
+            <li>Hébergement sécurisé des données</li>
+          </ul>
+        </div>
+
+        <!-- 10 -->
+        <div>
+          <h2 class="font-display text-display-sm text-encre mb-3">10. Contact</h2>
+          <p>Pour toute question relative à la présente politique de confidentialité ou pour exercer vos droits, vous pouvez nous contacter :</p>
+          <ul class="mt-3 space-y-1 pl-4 list-disc">
+            <li>Par email : <a href="mailto:bonjour@jeluioffre.com" class="text-framboise hover:text-framboise-dark">bonjour@jeluioffre.com</a></li>
+            <li>Via le <a href="/contact" class="text-framboise hover:text-framboise-dark">formulaire de contact</a> du site</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</BaseLayout>

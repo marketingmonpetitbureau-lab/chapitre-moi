@@ -1,0 +1,20 @@
+---
+import PillarLayout from '../layouts/PillarLayout.astro';
+import { ALL_PAGES } from '../data/all-pages.js';
+const page = ALL_PAGES['/cadeau-naissance-personnalise'];
+---
+<PillarLayout
+  title={page.title}
+  description={page.metaDesc}
+  h1={page.h1}
+  wash={page.wash || ''}
+  intro={page.intro}
+  secondaryKws={page.secondaryKws || []}
+  faq={page.faq || []}
+  pillarSlug="/cadeau-naissance-personnalise"
+  crossPillars={[
+    { slug: '/cadeau-mariage-personnalise', label: 'Cadeau mariage', wash: 'violet' },
+    { slug: '/affiche-famille-personnalisee', label: 'Affiche famille', wash: 'vert' },
+    { slug: '/portrait-personnalise', label: 'Portrait personnalisé' },
+  ]}
+/>

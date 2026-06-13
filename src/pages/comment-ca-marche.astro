@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Reassurance from '../components/Reassurance.astro';
+import FAQ from '../components/FAQ.astro';
+---
+<BaseLayout
+  title="Comment ça marche — JeLuiOffre"
+  description="Découvrez comment créer votre œuvre d'art personnalisée en 3 étapes simples. Envoyez une photo, choisissez votre style, recevez votre œuvre."
+>
+  <Breadcrumb items={[{ label: 'Comment ça marche' }]} />
+
+  <section class="container-site py-12 md:py-20">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <h1 class="font-display text-display-xl text-encre mb-4">Comment ça marche</h1>
+      <p class="text-body-lg text-muted">Trois étapes. Une photo. Une œuvre d'art unique, vérifiée par nos experts.</p>
+      <p class="font-hand text-hand-lg text-framboise mt-3 rotate-[-2deg]">simple comme bonjour</p>
+    </div>
+
+    <div class="max-w-4xl mx-auto space-y-20">
+      <!-- Step 1 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+        <div class="aspect-[4/3] rounded-card-lg bg-wash-rose flex items-center justify-center">
+          <svg viewBox="0 0 200 150" class="w-2/3 h-auto" xmlns="http://www.w3.org/2000/svg">
+            <rect x="50" y="20" width="100" height="110" rx="8" fill="#d4a0b8" opacity="0.3" />
+            <circle cx="100" cy="60" r="20" fill="#d4a0b8" opacity="0.2" />
+            <path d="M60 120 Q100 90 140 120" fill="#d4a0b8" opacity="0.15" />
+          </svg>
+        </div>
+        <div>
+          <div class="w-14 h-14 rounded-full bg-framboise text-white font-display text-display-sm flex items-center justify-center mb-5">1</div>
+          <h2 class="font-display text-display-md text-encre mb-3">Envoyez votre photo</h2>
+          <p class="text-body text-muted leading-relaxed mb-4">Choisissez la photo qui compte. Un sourire, un regard complice, un moment de joie — même un selfie pris au smartphone suffit. L'important, c'est l'émotion qu'elle porte.</p>
+          <ul class="space-y-2 text-body-sm text-muted">
+            <li class="flex items-start gap-2"><span class="text-framboise mt-0.5">✓</span> Photo nette, bien éclairée</li>
+            <li class="flex items-start gap-2"><span class="text-framboise mt-0.5">✓</span> Visages clairement visibles</li>
+            <li class="flex items-start gap-2"><span class="text-framboise mt-0.5">✓</span> Formats JPG, PNG, HEIC (max 8 Mo)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+        <div class="order-2 md:order-1">
+          <div class="w-14 h-14 rounded-full bg-framboise text-white font-display text-display-sm flex items-center justify-center mb-5">2</div>
+          <h2 class="font-display text-display-md text-encre mb-3">Notre IA crée votre œuvre</h2>
+          <p class="text-body text-muted leading-relaxed mb-4">Choisissez parmi nos trois styles artistiques — aquarelle, illustration ou minimaliste — et notre intelligence artificielle transforme votre photo en œuvre d'art unique. Chaque création est ensuite vérifiée et ajustée à la main par nos artistes.</p>
+          <div class="flex gap-3">
+            <a href="/nos-3-styles" class="btn-ghost">Voir les 3 styles →</a>
+          </div>
+        </div>
+        <div class="aspect-[4/3] rounded-card-lg bg-wash-ocre flex items-center justify-center order-1 md:order-2">
+          <svg viewBox="0 0 200 150" class="w-2/3 h-auto" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="30" width="50" height="90" rx="6" fill="#d4b87a" opacity="0.3" />
+            <rect x="80" y="30" width="50" height="90" rx="6" fill="#d4b87a" opacity="0.2" />
+            <rect x="140" y="30" width="50" height="90" rx="6" fill="#d4b87a" opacity="0.15" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+        <div class="aspect-[4/3] rounded-card-lg bg-wash-vert flex items-center justify-center">
+          <svg viewBox="0 0 200 150" class="w-2/3 h-auto" xmlns="http://www.w3.org/2000/svg">
+            <rect x="40" y="20" width="120" height="90" rx="8" fill="#8cb894" opacity="0.25" />
+            <rect x="60" y="115" width="80" height="15" rx="4" fill="#8cb894" opacity="0.3" />
+            <path d="M85 60 L95 75 L115 50" fill="none" stroke="#8cb894" stroke-width="3" opacity="0.4" />
+          </svg>
+        </div>
+        <div>
+          <div class="w-14 h-14 rounded-full bg-framboise text-white font-display text-display-sm flex items-center justify-center mb-5">3</div>
+          <h2 class="font-display text-display-md text-encre mb-3">Recevez & offrez</h2>
+          <p class="text-body text-muted leading-relaxed mb-4">Recevez votre aperçu gratuit par email sous 24h. Si l'œuvre vous plaît, choisissez votre support — digital, poster papier premium ou toile canvas — et nous l'imprimons en France avec le plus grand soin.</p>
+          <ul class="space-y-2 text-body-sm text-muted">
+            <li class="flex items-start gap-2"><span class="text-framboise mt-0.5">✓</span> Aperçu gratuit en 24h</li>
+            <li class="flex items-start gap-2"><span class="text-framboise mt-0.5">✓</span> Imprimé en France, papier 200g</li>
+            <li class="flex items-start gap-2"><span class="text-framboise mt-0.5">✓</span> Livraison soignée en 5-9 jours</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-16">
+      <a href="/affiche-personnalisee" class="btn-primary text-body">Créer mon œuvre →</a>
+    </div>
+  </section>
+
+  <section class="section bg-white border-y border-line">
+    <div class="container-site max-w-4xl">
+      <Reassurance />
+    </div>
+  </section>
+
+  <FAQ items={[
+    { q: 'Combien coûte une œuvre personnalisée ?', a: 'La version digitale HD est à 19,95 €. Les posters papier premium vont de 29,95 € (A4) à 49,95 € (50×70 cm). Les toiles canvas de 44,95 € à 89,95 €. La version digitale est offerte avec tout support physique.' },
+    { q: 'L\'aperçu est-il vraiment gratuit ?', a: 'Oui, l\'aperçu est 100% gratuit et sans engagement. Vous voyez le résultat avant de décider. Si l\'œuvre ne vous convient pas, vous ne payez rien.' },
+    { q: 'Que se passe-t-il si le résultat ne me plaît pas ?', a: 'Nous retouchons gratuitement votre œuvre jusqu\'à votre entière satisfaction. Si malgré nos ajustements le résultat ne convient pas, vous ne payez rien.' },
+    { q: 'Comment payez-vous ?', a: 'Le paiement se fait après validation de votre aperçu, par lien sécurisé envoyé par email. Nous acceptons les cartes bancaires et PayPal.' },
+  ]} />
+</BaseLayout>

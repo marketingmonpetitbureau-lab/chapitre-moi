@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+---
+<BaseLayout title="Blog — JeLuiOffre" description="Bientôt : nos guides cadeaux et conseils.">
+  <Breadcrumb items={[{ label: 'Blog' }]} />
+  <section class="container-site py-20 text-center">
+    <h1 class="font-display text-display-xl text-encre mb-4">Notre blog</h1>
+    <p class="text-body-lg text-muted mb-4">Bientôt : nos guides cadeaux, conseils photo et inspirations artistiques.</p>
+    <p class="font-hand text-hand-lg text-framboise rotate-[-2deg]">on prépare de belles choses…</p>
+    <a href="/" class="btn-primary mt-10 inline-flex">Retour à l'accueil</a>
+  </section>
+</BaseLayout>

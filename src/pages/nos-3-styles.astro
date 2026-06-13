@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+<BaseLayout title="Nos 3 styles — aquarelle, illustration, minimaliste | JeLuiOffre" description="Comparez nos 3 styles artistiques. Trouvez le style parfait pour votre portrait personnalisé.">
+  <Breadcrumb items={[{ label: 'Nos 3 styles' }]} />
+  <section class="container-site py-12 md:py-16">
+    <h1 class="font-display text-display-xl text-encre mb-4">Nos 3 styles artistiques</h1>
+    <p class="text-body-lg text-muted mb-12 max-w-2xl">Chaque photo peut devenir trois œuvres totalement différentes. Découvrez nos trois styles et choisissez celui qui vous ressemble.</p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+      <div class="text-center">
+        <div class="aspect-square rounded-card-lg bg-wash-rose mb-6 flex items-center justify-center">
+          <svg viewBox="0 0 200 200" class="w-1/2"><circle cx="100" cy="100" r="50" fill="none" stroke="#d4a0b8" stroke-width="2" opacity="0.4"/></svg>
+        </div>
+        <h2 class="font-display text-display-sm text-encre mb-3">Aquarelle</h2>
+        <p class="font-hand text-hand text-framboise mb-3 rotate-[-2deg]">douceur & poésie</p>
+        <p class="text-body-sm text-muted">Touches de couleur fondues, lumière douce et chaleureuse. Le rendu le plus émouvant, idéal pour les naissances, anniversaires de mariage et portraits de famille. Notre style le plus offert.</p>
+        <p class="text-body-sm font-medium text-encre mt-3">Parfait pour : cadeaux émotionnels, naissances, hommages</p>
+      </div>
+      <div class="text-center">
+        <div class="aspect-square rounded-card-lg bg-wash-ocre mb-6 flex items-center justify-center">
+          <svg viewBox="0 0 200 200" class="w-1/2"><circle cx="100" cy="100" r="50" fill="none" stroke="#c4a060" stroke-width="3" opacity="0.5"/></svg>
+        </div>
+        <h2 class="font-display text-display-sm text-encre mb-3">Illustration</h2>
+        <p class="font-hand text-hand text-framboise mb-3 rotate-[-2deg]">moderne & expressif</p>
+        <p class="text-body-sm text-muted">Lignes franches, couleurs vibrantes, personnalité exacerbée. Un rendu qui capture l'énergie et le caractère. Idéal pour les groupes d'amis, les portraits fun et les cadeaux décalés.</p>
+        <p class="text-body-sm font-medium text-encre mt-3">Parfait pour : amis, couples, portraits fun</p>
+      </div>
+      <div class="text-center">
+        <div class="aspect-square rounded-card-lg bg-[#F5F0EA] mb-6 flex items-center justify-center">
+          <svg viewBox="0 0 200 200" class="w-1/2"><path d="M80 130 Q90 70 100 60 Q110 50 120 80 Q130 120 110 140 Q90 150 80 130" fill="none" stroke="#8a8078" stroke-width="2" opacity="0.5"/></svg>
+        </div>
+        <h2 class="font-display text-display-sm text-encre mb-3">Minimaliste</h2>
+        <p class="font-hand text-hand text-framboise mb-3 rotate-[-2deg]">l'essentiel, rien de plus</p>
+        <p class="text-body-sm text-muted">Un trait continu, une seule couleur, pas de superflu. L'élégance du moins. S'intègre dans tous les intérieurs. Le choix des esthètes et des amoureux du design.</p>
+        <p class="text-body-sm font-medium text-encre mt-3">Parfait pour : décoration, design lovers, cadeaux élégants</p>
+      </div>
+    </div>
+    <div class="text-center mt-12"><a href="/affiche-personnalisee" class="btn-primary">Créer mon œuvre →</a></div>
+  </section>
+</BaseLayout>

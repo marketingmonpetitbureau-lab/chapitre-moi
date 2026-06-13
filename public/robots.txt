@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jeluioffre.com/sitemap-index.xml

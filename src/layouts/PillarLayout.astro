@@ -1,0 +1,123 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Reassurance from '../components/Reassurance.astro';
+import FAQ from '../components/FAQ.astro';
+import CrossLinks from '../components/CrossLinks.astro';
+import { PILLARS, findPillar } from '../data/navigation.js';
+
+export interface Props {
+  title: string;
+  description: string;
+  h1: string;
+  wash?: string;
+  intro: string;
+  secondaryKws?: string[];
+  faq?: { q: string; a: string }[];
+  pillarSlug: string;
+  crossPillars?: { slug: string; label: string; wash?: string }[];
+}
+
+const { title, description, h1, wash = '', intro, secondaryKws = [], faq = [], pillarSlug, crossPillars = [] } = Astro.props;
+
+const pillar = PILLARS.find(p => p.slug === pillarSlug);
+const children = pillar?.children || [];
+
+const breadcrumbItems = [{ label: h1 }];
+
+// Schema
+const schema = [];
+---
+
+<BaseLayout title={title} description={description} schema={schema} wash={wash}>
+  <Breadcrumb items={breadcrumbItems} />
+
+  <!-- Hero -->
+  <section class="container-site py-12 md:py-16">
+    <div class="max-w-3xl">
+      <h1 class="font-display text-display-xl text-encre mb-6">{h1}</h1>
+
+      {/* Chips sous-catégories */}
+      <div class="flex flex-wrap gap-2 mb-8">
+        {children.map(child => (
+          <a
+            href={child.slug}
+            class="inline-flex items-center px-4 py-2 rounded-full bg-white border border-line text-body-sm text-muted hover:text-encre hover:border-framboise/30 transition-all duration-150 no-underline"
+          >
+            {child.label}
+          </a>
+        ))}
+      </div>
+
+      <div class="text-body-lg text-muted leading-relaxed space-y-4">
+        <p>{intro}</p>
+        {secondaryKws.length > 0 && (
+          <p class="text-body text-muted/80">
+            Que vous cherchiez {secondaryKws.slice(0, 3).map((kw, i) => (
+              <>{i > 0 ? ', ' : ''}<strong class="font-medium text-encre/80">{kw}</strong></>
+            ))}{secondaryKws.length > 3 ? ` ou ${secondaryKws[3]}` : ''} — vous êtes au bon endroit.
+          </p>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- Grille produits -->
+  <section class="section bg-white border-y border-line">
+    <div class="container-site">
+      <h2 class="font-display text-display-md text-encre mb-8">
+        Nos {h1.toLowerCase().includes('cadeau') ? 'créations' : 'modèles'}
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {children.map(child => (
+          <ProductCard
+            slug={child.slug}
+            label={child.label}
+            wash={wash}
+            price="Dès 19,95 €"
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Comment ça marche condensé -->
+  <section class="section">
+    <div class="container-site max-w-4xl">
+      <h2 class="font-display text-display-md text-encre text-center mb-10">Comment ça marche</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="text-center">
+          <div class="w-12 h-12 rounded-full bg-framboise/10 text-framboise font-display text-lg flex items-center justify-center mx-auto mb-4">1</div>
+          <p class="font-medium text-encre mb-1">Envoyez votre photo</p>
+          <p class="text-body-sm text-muted">Un smartphone suffit</p>
+        </div>
+        <div class="text-center">
+          <div class="w-12 h-12 rounded-full bg-framboise/10 text-framboise font-display text-lg flex items-center justify-center mx-auto mb-4">2</div>
+          <p class="font-medium text-encre mb-1">Choisissez votre style</p>
+          <p class="text-body-sm text-muted">Aquarelle, illustration ou minimaliste</p>
+        </div>
+        <div class="text-center">
+          <div class="w-12 h-12 rounded-full bg-framboise/10 text-framboise font-display text-lg flex items-center justify-center mx-auto mb-4">3</div>
+          <p class="font-medium text-encre mb-1">Recevez votre œuvre</p>
+          <p class="text-body-sm text-muted">Aperçu 24h, livraison 5-9 jours</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reassurance -->
+  <section class="section bg-white border-y border-line">
+    <div class="container-site max-w-4xl">
+      <Reassurance />
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  {faq.length > 0 && <FAQ items={faq} />}
+
+  <!-- Cross-pillar links -->
+  {crossPillars.length > 0 && (
+    <CrossLinks title="Découvrez aussi" pages={crossPillars} />
+  )}
+</BaseLayout>

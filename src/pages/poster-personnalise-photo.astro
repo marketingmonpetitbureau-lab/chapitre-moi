@@ -1,0 +1,23 @@
+---
+import ProductLayout from '../layouts/ProductLayout.astro';
+import { ALL_PAGES } from '../data/all-pages.js';
+const page = ALL_PAGES['/poster-personnalise-photo'];
+---
+<ProductLayout
+  slug="/poster-personnalise-photo"
+  title={page.title}
+  description={page.metaDesc}
+  h1={page.h1}
+  wash={page.wash || ''}
+  pillarSlug="/poster-personnalise"
+  intro={page.intro || ''}
+  secondaryKws={page.secondaryKws || []}
+  faq={page.faq || []}
+  isDigital={false}
+  noAnimalSurcharge={false}
+  configuratorDefaults={page.configuratorDefaults || { text1: 'ex : un prénom', text2: 'ex : une date' }}
+  crossLinks={[
+    { slug: '/poster-personnalise-xxl', label: 'Poster XXL', wash: '' },
+    { slug: '/poster-mural-personnalise', label: 'Poster mural', wash: '' },
+  ]}
+/>

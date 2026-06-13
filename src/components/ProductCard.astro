@@ -1,0 +1,47 @@
+---
+export interface Props {
+  slug: string;
+  label: string;
+  kw?: string;
+  wash?: string;
+  price?: string;
+  annotation?: string;
+}
+const { slug, label, kw, wash = '', price = 'Dès 19,95 €', annotation } = Astro.props;
+
+const washColors = {
+  rose: { bg: '#FAEDF2', stroke: '#d4a0b8' },
+  violet: { bg: '#EFECF8', stroke: '#b0a4d4' },
+  ocre: { bg: '#FAF1E2', stroke: '#d4b87a' },
+  vert: { bg: '#EBF4EC', stroke: '#8cb894' },
+  '': { bg: '#F5F0EA', stroke: '#c4b8a8' },
+};
+const colors = washColors[wash] || washColors[''];
+---
+
+<a href={slug} class="card group block no-underline">
+  <!-- Placeholder SVG -->
+  <div class="aspect-[4/5] overflow-hidden relative">
+    <svg viewBox="0 0 400 500" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+      <rect width="400" height="500" fill={colors.bg} />
+      <!-- Decorative frame -->
+      <rect x="40" y="40" width="320" height="420" rx="12" fill="none" stroke={colors.stroke} stroke-width="1.5" opacity="0.4" />
+      <!-- Center icon: simple frame/portrait silhouette -->
+      <rect x="120" y="140" width="160" height="200" rx="8" fill="none" stroke={colors.stroke} stroke-width="2" opacity="0.3" />
+      <circle cx="200" cy="200" r="35" fill="none" stroke={colors.stroke} stroke-width="1.5" opacity="0.25" />
+      <path d="M165 280 Q200 250 235 280" fill="none" stroke={colors.stroke} stroke-width="1.5" opacity="0.2" />
+    </svg>
+    {annotation && (
+      <span class="absolute bottom-4 right-4 font-hand text-hand-sm text-framboise rotate-[-3deg] bg-white/80 px-3 py-1 rounded-lg">
+        {annotation}
+      </span>
+    )}
+  </div>
+  <div class="p-4 pb-5">
+    <h3 class="font-display text-display-sm text-encre group-hover:text-framboise transition-colors duration-200 mb-1">
+      {label}
+    </h3>
+    <p class="text-body-sm text-muted mb-2">{kw || label}</p>
+    <p class="text-framboise font-medium text-body-sm">{price}</p>
+  </div>
+</a>

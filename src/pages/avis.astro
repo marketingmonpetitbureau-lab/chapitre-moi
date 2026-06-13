@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+<BaseLayout title="Avis clients — JeLuiOffre" description="Découvrez les avis de nos clients. 4.9/5 de satisfaction.">
+  <Breadcrumb items={[{ label: "Ce qu'ils en disent" }]} />
+  <section class="container-site py-12 md:py-16">
+    <div class="max-w-3xl mx-auto text-center mb-14">
+      <h1 class="font-display text-display-xl text-encre mb-4">Ce qu'ils en disent</h1>
+      <p class="text-body-lg text-muted mb-6">Nos clients partagent leur expérience. Chaque avis est une histoire, chaque cadeau une émotion.</p>
+
+      <!-- Note globale -->
+      <div class="inline-flex items-center gap-4 bg-white rounded-card-lg border border-line px-8 py-5">
+        <div>
+          <p class="font-display text-display-lg text-encre">4,9<span class="text-display-sm text-muted">/5</span></p>
+        </div>
+        <div class="text-left">
+          <div class="flex gap-0.5 text-framboise text-lg mb-1">
+            <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+          </div>
+          <p class="text-body-sm text-muted">847 avis clients</p>
+        </div>
+      </div>
+      <p class="font-hand text-hand text-framboise mt-4 rotate-[-2deg]">merci pour votre confiance</p>
+    </div>
+
+    <!-- Grille des avis -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+
+      <div class="bg-white rounded-card-lg border border-line p-6">
+        <div class="flex gap-0.5 text-framboise mb-3"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div>
+        <p class="text-body-sm text-muted mb-4">"Ma mère a fondu en larmes en découvrant son portrait aquarelle. On y voit toute la famille réunie au jardin. C'est devenu le centre de son salon. Le plus beau cadeau que j'ai jamais offert."</p>
+        <div class="border-t border-line pt-3">
+          <p class="text-body-sm font-medium text-encre">Camille R.</p>
+          <p class="text-body-sm text-muted">Portrait aquarelle pour l'anniversaire de ma mère</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-card-lg border border-line p-6">
+        <div class="flex gap-0.5 text-framboise mb-3"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div>
+        <p class="text-body-sm text-muted mb-4">"J'avais une photo pas terrible de notre couple prise au téléphone. Le résultat en illustration est incroyable — on dirait qu'un artiste nous a dessinés en live. Ma copine l'adore."</p>
+        <div class="border-t border-line pt-3">
+          <p class="text-body-sm font-medium text-encre">Maxime L.</p>
+          <p class="text-body-sm text-muted">Illustration couple pour la Saint-Valentin</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-card-lg border border-line p-6">
+        <div class="flex gap-0.5 text-framboise mb-3"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div>
+        <p class="text-body-sm text-muted mb-4">"Pour les 1 an de notre fille, on voulait quelque chose d'unique. Le portrait aquarelle est d'une douceur folle. Les couleurs, les détails… on l'a fait encadrer immédiatement."</p>
+        <div class="border-t border-line pt-3">
+          <p class="text-body-sm font-medium text-encre">Sophie & Thomas D.</p>
+          <p class="text-body-sm text-muted">Portrait aquarelle bébé pour son premier anniversaire</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-card-lg border border-line p-6">
+        <div class="flex gap-0.5 text-framboise mb-3"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="text-line">&#9733;</span></div>
+        <p class="text-body-sm text-muted mb-4">"Très bon concept. L'aperçu est arrivé rapidement et j'ai pu demander une petite retouche qui a été faite le jour même. Le poster est de belle qualité. Seul petit bémol : le délai de livraison un peu long."</p>
+        <div class="border-t border-line pt-3">
+          <p class="text-body-sm font-medium text-encre">Antoine M.</p>
+          <p class="text-body-sm text-muted">Poster illustration pour un ami</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-card-lg border border-line p-6">
+        <div class="flex gap-0.5 text-framboise mb-3"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div>
+        <p class="text-body-sm text-muted mb-4">"J'ai fait faire le portrait minimaliste de notre chat Moustache. Le résultat est épuré et élégant, exactement ce que je cherchais. Il trône maintenant dans l'entrée. Les visiteurs adorent."</p>
+        <div class="border-t border-line pt-3">
+          <p class="text-body-sm font-medium text-encre">Julie P.</p>
+          <p class="text-body-sm text-muted">Portrait minimaliste de son chat</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-card-lg border border-line p-6">
+        <div class="flex gap-0.5 text-framboise mb-3"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div>
+        <p class="text-body-sm text-muted mb-4">"Cadeau de mariage pour mes meilleurs amis. Toile canvas 60×40 avec leur photo de couple en aquarelle. Ils l'ont accrochée le soir même. Émotion garantie. Je recommande à 100%."</p>
+        <div class="border-t border-line pt-3">
+          <p class="text-body-sm font-medium text-encre">Laura B.</p>
+          <p class="text-body-sm text-muted">Toile aquarelle couple pour un mariage</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-card-lg border border-line p-6">
+        <div class="flex gap-0.5 text-framboise mb-3"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div>
+        <p class="text-body-sm text-muted mb-4">"Je cherchais un cadeau de départ à la retraite pour ma collègue. Le portrait illustration à partir d'une photo d'équipe a fait l'unanimité. Tout le monde voulait savoir où je l'avais commandé !"</p>
+        <div class="border-t border-line pt-3">
+          <p class="text-body-sm font-medium text-encre">Nicolas G.</p>
+          <p class="text-body-sm text-muted">Portrait illustration pour un départ à la retraite</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-card-lg border border-line p-6">
+        <div class="flex gap-0.5 text-framboise mb-3"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="text-line">&#9733;</span></div>
+        <p class="text-body-sm text-muted mb-4">"Deuxième commande chez JeLuiOffre. Cette fois pour un portrait de nos grands-parents à partir d'une vieille photo. Le style aquarelle rend magnifiquement les visages. Service client au top."</p>
+        <div class="border-t border-line pt-3">
+          <p class="text-body-sm font-medium text-encre">Émilie F.</p>
+          <p class="text-body-sm text-muted">Portrait aquarelle grands-parents</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-card-lg border border-line p-6">
+        <div class="flex gap-0.5 text-framboise mb-3"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div>
+        <p class="text-body-sm text-muted mb-4">"Cadeau de dernière minute pour la fête des mères — la version digitale reçue en quelques minutes après validation. J'ai pu l'imprimer moi-même et l'offrir le jour J. Sauvé !"</p>
+        <div class="border-t border-line pt-3">
+          <p class="text-body-sm font-medium text-encre">Romain T.</p>
+          <p class="text-body-sm text-muted">Version digitale pour la fête des mères</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-card-lg border border-line p-6">
+        <div class="flex gap-0.5 text-framboise mb-3"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div>
+        <p class="text-body-sm text-muted mb-4">"Notre golden retriever en portrait minimaliste, c'est juste parfait. Le trait capture toute sa personnalité en quelques lignes. Livraison rapide et bien emballée. Très satisfaite."</p>
+        <div class="border-t border-line pt-3">
+          <p class="text-body-sm font-medium text-encre">Claire V.</p>
+          <p class="text-body-sm text-muted">Portrait minimaliste de son chien</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-12">
+      <a href="/affiche-personnalisee" class="btn-primary text-body">Créer mon œuvre →</a>
+    </div>
+  </section>
+</BaseLayout>

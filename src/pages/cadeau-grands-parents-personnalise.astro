@@ -1,0 +1,24 @@
+---
+import ProductLayout from '../layouts/ProductLayout.astro';
+import { ALL_PAGES } from '../data/all-pages.js';
+const page = ALL_PAGES['/cadeau-grands-parents-personnalise'];
+---
+<ProductLayout
+  slug="/cadeau-grands-parents-personnalise"
+  title={page.title}
+  description={page.metaDesc}
+  h1={page.h1}
+  wash={page.wash || ''}
+  pillarSlug="/affiche-famille-personnalisee"
+  intro={page.intro || ''}
+  secondaryKws={page.secondaryKws || []}
+  faq={page.faq || []}
+  isDigital={false}
+  noAnimalSurcharge={false}
+  configuratorDefaults={page.configuratorDefaults || { text1: 'ex : un prénom', text2: 'ex : une date' }}
+  crossLinks={[
+    { slug: '/cadre-personnalise-famille', label: 'Cadre famille', wash: 'vert' },
+    { slug: '/tableau-personnalise-famille', label: 'Tableau famille', wash: 'vert' },
+    { slug: '/portrait-famille-personnalise', label: 'Portrait famille', wash: 'vert' },
+  ]}
+/>

@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+<BaseLayout title="Mentions légales — JeLuiOffre" description="Mentions légales de JeLuiOffre.">
+  <Breadcrumb items={[{ label: 'Mentions légales' }]} />
+  <section class="container-site py-12 md:py-16">
+    <div class="max-w-3xl mx-auto">
+      <h1 class="font-display text-display-xl text-encre mb-4">Mentions légales</h1>
+      <p class="text-body-sm text-muted mb-10">Conformément aux dispositions de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN).</p>
+
+      <div class="space-y-10 text-body-sm text-muted leading-relaxed">
+
+        <!-- Éditeur -->
+        <div>
+          <h2 class="font-display text-display-sm text-encre mb-3">1. Éditeur du site</h2>
+          <p>Le site <strong class="text-encre">jeluioffre.com</strong> est édité par :</p>
+          <ul class="mt-3 space-y-1 pl-4 list-disc">
+            <li>Raison sociale : <strong class="text-encre">JeLuiOffre</strong></li>
+            <li>Forme juridique : micro-entreprise (entreprise individuelle)</li>
+            <li>SIRET : en cours d'immatriculation</li>
+            <li>Adresse du siège social : France</li>
+            <li>Email : <a href="mailto:bonjour@jeluioffre.com" class="text-framboise hover:text-framboise-dark">bonjour@jeluioffre.com</a></li>
+            <li>Directeur de la publication : le gérant de JeLuiOffre</li>
+            <li>TVA non applicable, article 293 B du Code général des impôts</li>
+          </ul>
+        </div>
+
+        <!-- Hébergeur -->
+        <div>
+          <h2 class="font-display text-display-sm text-encre mb-3">2. Hébergement</h2>
+          <p>Le site est hébergé par :</p>
+          <ul class="mt-3 space-y-1 pl-4 list-disc">
+            <li>Netlify, Inc.</li>
+            <li>Adresse : 2325 3rd Street, Suite 296, San Francisco, CA 94107, États-Unis</li>
+            <li>Site web : <a href="https://www.netlify.com" target="_blank" rel="noopener noreferrer" class="text-framboise hover:text-framboise-dark">www.netlify.com</a></li>
+          </ul>
+        </div>
+
+        <!-- Propriété intellectuelle -->
+        <div>
+          <h2 class="font-display text-display-sm text-encre mb-3">3. Propriété intellectuelle</h2>
+          <p>L'ensemble du contenu du site jeluioffre.com (textes, images, graphismes, logo, icônes, sons, logiciels, etc.) est la propriété exclusive de JeLuiOffre ou de ses partenaires et est protégé par les lois françaises et internationales relatives à la propriété intellectuelle.</p>
+          <p class="mt-3">Toute reproduction, représentation, modification, publication, adaptation, totale ou partielle, de l'un quelconque de ces éléments, quel que soit le moyen ou le procédé utilisé, est interdite sans l'autorisation écrite préalable de JeLuiOffre.</p>
+          <p class="mt-3">Toute exploitation non autorisée du site ou de l'un quelconque de ses éléments sera considérée comme constitutive d'une contrefaçon et poursuivie conformément aux dispositions des articles L.335-2 et suivants du Code de la propriété intellectuelle.</p>
+        </div>
+
+        <!-- Données personnelles -->
+        <div>
+          <h2 class="font-display text-display-sm text-encre mb-3">4. Données personnelles et CNIL</h2>
+          <p>Conformément au Règlement Général sur la Protection des Données (RGPD) et à la loi n° 78-17 du 6 janvier 1978 modifiée relative à l'informatique, aux fichiers et aux libertés, le traitement des données personnelles réalisé sur le site fait l'objet d'une déclaration auprès de la Commission Nationale de l'Informatique et des Libertés (CNIL).</p>
+          <p class="mt-3">Pour en savoir plus sur le traitement de vos données personnelles et exercer vos droits, consultez notre <a href="/confidentialite" class="text-framboise hover:text-framboise-dark">Politique de confidentialité</a>.</p>
+          <p class="mt-3">Vous disposez d'un droit d'accès, de rectification, de suppression et de portabilité de vos données, ainsi que d'un droit d'opposition et de limitation du traitement. Vous pouvez exercer ces droits en nous contactant à : <a href="mailto:bonjour@jeluioffre.com" class="text-framboise hover:text-framboise-dark">bonjour@jeluioffre.com</a>.</p>
+        </div>
+
+        <!-- Cookies -->
+        <div>
+          <h2 class="font-display text-display-sm text-encre mb-3">5. Cookies</h2>
+          <p>Le site jeluioffre.com peut être amené à utiliser des cookies pour améliorer l'expérience utilisateur, réaliser des statistiques de visite et assurer le bon fonctionnement de certaines fonctionnalités.</p>
+          <p class="mt-3">L'utilisateur peut configurer son navigateur pour refuser les cookies ou être averti lorsque des cookies sont envoyés. Le refus des cookies peut toutefois limiter l'accès à certaines fonctionnalités du site.</p>
+          <p class="mt-3">Pour plus d'informations sur l'utilisation des cookies, consultez notre <a href="/confidentialite" class="text-framboise hover:text-framboise-dark">Politique de confidentialité</a>.</p>
+        </div>
+
+        <!-- Limitations de responsabilité -->
+        <div>
+          <h2 class="font-display text-display-sm text-encre mb-3">6. Limitations de responsabilité</h2>
+          <p>JeLuiOffre s'efforce de fournir sur le site des informations aussi précises que possible. Toutefois, JeLuiOffre ne pourra être tenue responsable des omissions, des inexactitudes et des carences dans la mise à jour, qu'elles soient de son fait ou du fait de tiers.</p>
+          <p class="mt-3">Les liens hypertextes mis en place dans le cadre du site en direction d'autres ressources présentes sur Internet ne sauraient engager la responsabilité de JeLuiOffre.</p>
+        </div>
+
+        <!-- Droit applicable -->
+        <div>
+          <h2 class="font-display text-display-sm text-encre mb-3">7. Droit applicable</h2>
+          <p>Les présentes mentions légales sont régies par le droit français. En cas de litige et à défaut de résolution amiable, les tribunaux français seront seuls compétents pour en connaître.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</BaseLayout>

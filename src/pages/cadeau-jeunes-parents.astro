@@ -1,0 +1,24 @@
+---
+import ProductLayout from '../layouts/ProductLayout.astro';
+import { ALL_PAGES } from '../data/all-pages.js';
+const page = ALL_PAGES['/cadeau-jeunes-parents'];
+---
+<ProductLayout
+  slug="/cadeau-jeunes-parents"
+  title={page.title}
+  description={page.metaDesc}
+  h1={page.h1}
+  wash={page.wash || ''}
+  pillarSlug="/cadeau-naissance-personnalise"
+  intro={page.intro || ''}
+  secondaryKws={page.secondaryKws || []}
+  faq={page.faq || []}
+  isDigital={false}
+  noAnimalSurcharge={false}
+  configuratorDefaults={page.configuratorDefaults || { text1: 'ex : un prénom', text2: 'ex : une date' }}
+  crossLinks={[
+    { slug: '/cadeau-bebe-personnalise', label: 'Cadeau bébé', wash: 'rose' },
+    { slug: '/cadeau-jeune-maman', label: 'Cadeau jeune maman', wash: 'rose' },
+    { slug: '/cadeau-naissance-original', label: 'Cadeau original', wash: 'rose' },
+  ]}
+/>

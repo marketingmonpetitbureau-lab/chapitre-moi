@@ -1,0 +1,24 @@
+---
+import ProductLayout from '../layouts/ProductLayout.astro';
+import { ALL_PAGES } from '../data/all-pages.js';
+const page = ALL_PAGES['/portrait-aquarelle-couple'];
+---
+<ProductLayout
+  slug="/portrait-aquarelle-couple"
+  title={page.title}
+  description={page.metaDesc}
+  h1={page.h1}
+  wash={page.wash || ''}
+  pillarSlug="/portrait-personnalise"
+  intro={page.intro || ''}
+  secondaryKws={page.secondaryKws || []}
+  faq={page.faq || []}
+  isDigital={false}
+  noAnimalSurcharge={false}
+  configuratorDefaults={page.configuratorDefaults || { text1: 'ex : un prénom', text2: 'ex : une date' }}
+  crossLinks={[
+    { slug: '/portrait-aquarelle', label: 'Aquarelle', wash: '' },
+    { slug: '/portrait-animal-personnalise', label: 'Portrait animal', wash: '' },
+    { slug: '/portrait-dessin-personnalise', label: 'Portrait dessin', wash: '' },
+  ]}
+/>

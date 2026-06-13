@@ -1,0 +1,20 @@
+---
+import PillarLayout from '../layouts/PillarLayout.astro';
+import { ALL_PAGES } from '../data/all-pages.js';
+const page = ALL_PAGES['/portrait-personnalise'];
+---
+<PillarLayout
+  title={page.title}
+  description={page.metaDesc}
+  h1={page.h1}
+  wash={page.wash || ''}
+  intro={page.intro}
+  secondaryKws={page.secondaryKws || []}
+  faq={page.faq || []}
+  pillarSlug="/portrait-personnalise"
+  crossPillars={[
+    { slug: '/affiche-personnalisee', label: 'Affiche personnalisée' },
+    { slug: '/poster-personnalise', label: 'Poster personnalisé' },
+    { slug: '/affiche-famille-personnalisee', label: 'Affiche famille', wash: 'vert' },
+  ]}
+/>

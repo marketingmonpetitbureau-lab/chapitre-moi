@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+<BaseLayout title="À propos — JeLuiOffre" description="Découvrez l'histoire de JeLuiOffre. Transformer vos photos en œuvres d'art.">
+  <Breadcrumb items={[{ label: 'Notre histoire' }]} />
+  <section class="container-site py-12 md:py-16">
+    <div class="max-w-3xl mx-auto">
+      <h1 class="font-display text-display-xl text-encre mb-4">Notre histoire</h1>
+      <p class="font-hand text-hand-lg text-framboise mb-10 rotate-[-2deg]">chaque photo raconte une histoire</p>
+
+      <div class="space-y-6 text-body text-muted leading-relaxed">
+        <p>Tout a commencé par un cadeau qu'on n'arrivait pas à trouver. Un anniversaire approchait, et rien dans les rayons ne correspondait à ce qu'on voulait exprimer. Pas un objet. Pas un gadget. Quelque chose de vrai. Quelque chose qui dirait : <em class="text-encre">je te connais, je t'ai choisi toi, et personne d'autre</em>.</p>
+
+        <p>L'idée de <strong class="text-encre">JeLuiOffre</strong> est née de cette frustration simple : pourquoi est-il si difficile d'offrir un cadeau vraiment personnel ? Un cadeau qui fait monter les larmes aux yeux avant même qu'on ait fini de déchirer le papier ?</p>
+
+        <p>Nous avons imaginé un service qui transforme vos photos les plus précieuses en véritables œuvres d'art. Un portrait de famille en aquarelle. Un couple croqué en illustration vibrante. Un animal de compagnie sublimé en trait minimaliste. Trois styles artistiques, une infinité d'émotions.</p>
+
+        <p>Notre technologie d'intelligence artificielle crée chaque œuvre à partir de votre photo, mais la magie ne s'arrête pas là. <strong class="text-encre">Chaque création est vérifiée et ajustée par nos artistes</strong> pour garantir un résultat qui vous ressemble. Pas de production en série. Pas de filtre générique. Chaque œuvre est unique, comme la personne à qui vous l'offrez.</p>
+      </div>
+
+      <!-- Les 3 valeurs -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12 mb-12">
+        <div class="bg-white rounded-card-lg border border-line p-6 text-center">
+          <div class="text-3xl mb-3">🎨</div>
+          <h2 class="font-display text-display-sm text-encre mb-2">3 styles uniques</h2>
+          <p class="text-body-sm text-muted">Aquarelle, illustration, minimaliste. Chaque style raconte votre histoire différemment.</p>
+        </div>
+        <div class="bg-white rounded-card-lg border border-line p-6 text-center">
+          <div class="text-3xl mb-3">🤖</div>
+          <h2 class="font-display text-display-sm text-encre mb-2">IA + regard humain</h2>
+          <p class="text-body-sm text-muted">La puissance de l'IA, la sensibilité de nos artistes. Le meilleur des deux mondes.</p>
+        </div>
+        <div class="bg-white rounded-card-lg border border-line p-6 text-center">
+          <div class="text-3xl mb-3">🇫🇷</div>
+          <h2 class="font-display text-display-sm text-encre mb-2">Imprimé en France</h2>
+          <p class="text-body-sm text-muted">Papier premium 200g, impression soignée, emballage protecteur. La qualité au bout des doigts.</p>
+        </div>
+      </div>
+
+      <div class="space-y-6 text-body text-muted leading-relaxed">
+        <p>Nous croyons que les plus beaux cadeaux ne se trouvent pas en rayon — ils se créent. Un aperçu gratuit en 24h, aucun engagement, et la certitude d'offrir quelque chose que personne d'autre ne pourra jamais reproduire.</p>
+
+        <p class="text-body-lg text-encre font-medium">Parce que derrière chaque photo, il y a une personne qui mérite une œuvre d'art.</p>
+      </div>
+
+      <div class="text-center mt-10">
+        <a href="/affiche-personnalisee" class="btn-primary text-body">Créer mon œuvre →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

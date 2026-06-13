@@ -1,0 +1,118 @@
+---
+import { PILLARS } from '../data/navigation.js';
+---
+
+<!-- Announcement bar -->
+<div class="bg-encre text-paper/80 text-body-xs font-medium tracking-wider text-center py-2.5 overflow-hidden">
+  <div class="inline-flex gap-14 animate-[marquee_28s_linear_infinite]">
+    <span class="inline-flex items-center gap-2"><span class="text-framboise text-[7px]">●</span> Aperçu gratuit en 24h</span>
+    <span class="inline-flex items-center gap-2"><span class="text-framboise text-[7px]">●</span> Imprimé en France</span>
+    <span class="inline-flex items-center gap-2"><span class="text-framboise text-[7px]">●</span> Livraison 5-9 jours</span>
+    <span class="inline-flex items-center gap-2"><span class="text-framboise text-[7px]">●</span> Vérification par un expert incluse</span>
+    <span class="inline-flex items-center gap-2"><span class="text-framboise text-[7px]">●</span> Aperçu gratuit en 24h</span>
+    <span class="inline-flex items-center gap-2"><span class="text-framboise text-[7px]">●</span> Imprimé en France</span>
+    <span class="inline-flex items-center gap-2"><span class="text-framboise text-[7px]">●</span> Livraison 5-9 jours</span>
+    <span class="inline-flex items-center gap-2"><span class="text-framboise text-[7px]">●</span> Vérification par un expert incluse</span>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-paper/97 backdrop-blur-xl border-b border-line">
+  <div class="container-site flex items-center justify-between h-16 md:h-[72px]">
+    <!-- Logo -->
+    <a href="/" class="font-display text-lg tracking-wide text-encre no-underline">
+      Je<span class="text-framboise">Lui</span>Offre
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="hidden lg:flex items-center gap-1" id="main-nav">
+      {PILLARS.map(pillar => (
+        <div class="relative group">
+          <a
+            href={pillar.slug}
+            class="px-3 py-2 text-body-sm font-medium text-muted hover:text-encre transition-colors duration-150 no-underline"
+          >
+            {pillar.label}
+          </a>
+          <!-- Mega dropdown -->
+          <div class="invisible group-hover:visible opacity-0 group-hover:opacity-100 absolute top-full left-1/2 -translate-x-1/2 pt-2 transition-all duration-200 z-50">
+            <div class="bg-white rounded-card border border-line shadow-lg p-5 min-w-[220px]">
+              <a href={pillar.slug} class="block text-body-xs font-semibold text-framboise uppercase tracking-wider mb-3 no-underline hover:text-framboise-dark">
+                Tout voir →
+              </a>
+              <div class="flex flex-col gap-1">
+                {pillar.children.map(child => (
+                  <a
+                    href={child.slug}
+                    class="text-body-sm text-muted hover:text-encre hover:bg-paper/80 px-2 py-1.5 rounded-lg transition-colors duration-150 no-underline"
+                  >
+                    {child.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+      <a href="/nos-3-styles" class="px-3 py-2 text-body-sm font-medium text-muted hover:text-encre transition-colors duration-150 no-underline">
+        Nos styles
+      </a>
+    </nav>
+
+    <!-- Right -->
+    <div class="flex items-center gap-4">
+      <a href="/comment-ca-marche" class="hidden md:inline-flex btn-primary text-body-xs !px-5 !py-2.5">
+        Créer mon œuvre
+      </a>
+      <!-- Mobile menu button -->
+      <button
+        class="lg:hidden p-2 text-encre"
+        id="mobile-menu-btn"
+        aria-label="Menu"
+        aria-expanded="false"
+      >
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16" id="menu-icon" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="hidden lg:hidden bg-white border-t border-line" id="mobile-menu">
+    <nav class="container-site py-4 flex flex-col gap-1">
+      {PILLARS.map(pillar => (
+        <div>
+          <a href={pillar.slug} class="block py-2.5 text-body font-medium text-encre no-underline border-b border-line/50">
+            {pillar.label}
+          </a>
+          <div class="pl-4 flex flex-col">
+            {pillar.children.slice(0, 5).map(child => (
+              <a href={child.slug} class="py-1.5 text-body-sm text-muted no-underline">
+                {child.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+      <a href="/comment-ca-marche" class="btn-primary mt-4 text-center">Créer mon œuvre</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+</style>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  btn?.addEventListener('click', () => {
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!expanded));
+    menu?.classList.toggle('hidden');
+  });
+</script>

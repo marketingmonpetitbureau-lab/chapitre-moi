@@ -1,0 +1,391 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Reassurance from '../components/Reassurance.astro';
+import FAQ from '../components/FAQ.astro';
+import CrossLinks from '../components/CrossLinks.astro';
+import { PILLARS, findPage } from '../data/navigation.js';
+import { formatPrice, PRICING } from '../data/pricing.js';
+
+const washBgMap: Record<string, string> = {
+  rose: 'bg-wash-rose',
+  violet: 'bg-wash-violet',
+  ocre: 'bg-wash-ocre',
+  vert: 'bg-wash-vert',
+};
+
+export interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  h1: string;
+  wash?: string;
+  pillarSlug?: string;
+  intro: string;
+  secondaryKws?: string[];
+  faq?: { q: string; a: string }[];
+  isDigital?: boolean;
+  noAnimalSurcharge?: boolean;
+  crossLinks?: { slug: string; label: string; wash?: string }[];
+  configuratorDefaults?: { text1?: string; text2?: string };
+}
+
+const {
+  slug, title, description, h1, wash = '', pillarSlug,
+  intro, secondaryKws = [], faq = [], isDigital = false,
+  noAnimalSurcharge = false, crossLinks = [],
+  configuratorDefaults = { text1: 'ex : un prénom', text2: 'ex : une date' }
+} = Astro.props;
+
+const pillar = pillarSlug ? PILLARS.find(p => p.slug === pillarSlug) : null;
+
+const breadcrumbItems = [];
+if (pillar) {
+  breadcrumbItems.push({ label: pillar.label, href: pillar.slug });
+}
+breadcrumbItems.push({ label: h1 });
+
+// Product schema
+const basePrice = isDigital ? 9.95 : 19.95;
+const productSchema = {
+  "@type": "Product",
+  "name": h1,
+  "description": description,
+  "brand": { "@type": "Brand", "name": "JeLuiOffre" },
+  "offers": {
+    "@type": "AggregateOffer",
+    "lowPrice": basePrice.toFixed(2),
+    "highPrice": "89.95",
+    "priceCurrency": "EUR",
+    "availability": "https://schema.org/InStock",
+  },
+};
+---
+
+<BaseLayout title={title} description={description} schema={[productSchema]}>
+  <Breadcrumb items={breadcrumbItems} />
+
+  <!-- Product page: 2-column layout -->
+  <div class="container-site py-8 md:py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+
+      <!-- LEFT: Gallery (sticky) -->
+      <div class="lg:sticky lg:top-24">
+        <!-- Main visual placeholder -->
+        <div class={`aspect-[4/5] rounded-card-lg overflow-hidden relative ${wash ? washBgMap[wash] || 'bg-[#F5F0EA]' : 'bg-[#F5F0EA]'}`}>
+          <svg viewBox="0 0 400 500" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="500" fill={wash === 'rose' ? '#FAEDF2' : wash === 'violet' ? '#EFECF8' : wash === 'ocre' ? '#FAF1E2' : wash === 'vert' ? '#EBF4EC' : '#F5F0EA'} />
+            <rect x="60" y="60" width="280" height="380" rx="12" fill="none" stroke={wash === 'rose' ? '#d4a0b8' : wash === 'violet' ? '#b0a4d4' : wash === 'ocre' ? '#d4b87a' : wash === 'vert' ? '#8cb894' : '#c4b8a8'} stroke-width="1.5" opacity="0.3" />
+            <circle cx="200" cy="200" r="50" fill="none" stroke={wash === 'rose' ? '#d4a0b8' : wash === 'violet' ? '#b0a4d4' : wash === 'ocre' ? '#d4b87a' : wash === 'vert' ? '#8cb894' : '#c4b8a8'} stroke-width="2" opacity="0.25" />
+            <path d="M150 320 Q200 280 250 320" fill="none" stroke={wash === 'rose' ? '#d4a0b8' : wash === 'violet' ? '#b0a4d4' : wash === 'ocre' ? '#d4b87a' : wash === 'vert' ? '#8cb894' : '#c4b8a8'} stroke-width="2" opacity="0.2" />
+            <text x="200" y="430" text-anchor="middle" font-family="Caveat, cursive" font-size="20" fill="#A93358" opacity="0.6">votre œuvre ici</text>
+          </svg>
+        </div>
+        <!-- Thumbnails -->
+        <div class="grid grid-cols-5 gap-2 mt-3">
+          {[1,2,3,4,5].map(i => (
+            <div class={`aspect-square rounded-lg ${wash ? washBgMap[wash] || 'bg-[#F5F0EA]' : 'bg-[#F5F0EA]'} border border-line/40`}></div>
+          ))}
+        </div>
+      </div>
+
+      <!-- RIGHT: Product info + configurator -->
+      <div>
+        <h1 class="font-display text-display-lg text-encre mb-2">{h1}</h1>
+        <p class="text-body text-muted mb-4">
+          {isDigital ? 'Format digital — livré par email' : 'Poster, toile ou digital — au choix'}
+        </p>
+
+        <!-- Price -->
+        <div class="flex items-baseline gap-2 mb-6">
+          <span class="price-current">À partir de {formatPrice(basePrice)}</span>
+          <span class="price-old">{formatPrice(basePrice / 0.8)}</span>
+        </div>
+
+        {noAnimalSurcharge && (
+          <div class="inline-flex items-center gap-2 px-4 py-2 bg-wash-vert rounded-full text-body-sm font-medium text-encre mb-6">
+            <svg class="w-4 h-4 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7" /></svg>
+            Aucun supplément animal
+          </div>
+        )}
+
+        <!-- Configurator steps -->
+        <div class="space-y-0 divide-y divide-line">
+          <!-- Step 1: Style -->
+          <div class="py-5">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-7 h-7 rounded-full bg-framboise text-white text-body-xs font-semibold flex items-center justify-center">1</span>
+              <h2 class="font-display text-body-lg text-encre">Choisir votre style</h2>
+            </div>
+            <div class="flex gap-2 mb-3">
+              <button class="px-4 py-2 rounded-full bg-encre text-paper text-body-sm font-medium">Portrait</button>
+              <button class="px-4 py-2 rounded-full border border-line text-body-sm text-muted">Paysage</button>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              {['Aquarelle', 'Illustration', 'Minimaliste'].map((style, i) => (
+                <button class={`aspect-square rounded-card border-2 ${i === 0 ? 'border-framboise' : 'border-line'} overflow-hidden relative flex flex-col items-center justify-center gap-2 text-center p-3`}>
+                  <div class="w-12 h-12 rounded-full bg-line/30"></div>
+                  <span class="text-body-xs font-medium">{style}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <!-- Step 2: Photo upload -->
+          <div class="py-5">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-7 h-7 rounded-full bg-framboise text-white text-body-xs font-semibold flex items-center justify-center">2</span>
+              <h2 class="font-display text-body-lg text-encre">Télécharger votre photo</h2>
+            </div>
+            <div class="border-2 border-dashed border-line rounded-card-lg p-10 text-center bg-white hover:border-framboise/30 transition-colors cursor-pointer">
+              <svg class="w-10 h-10 text-muted mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path d="M3 16l4-4 4 4m5-4l4-4 4 4M3 20h18M12 4v12" />
+              </svg>
+              <p class="text-body-sm text-muted">Télécharger une photo</p>
+              <p class="text-body-xs text-muted/60 mt-1">JPG, PNG ou HEIC · Max 8 Mo</p>
+            </div>
+          </div>
+
+          <!-- Step 3: Generate -->
+          <div class="py-5">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-7 h-7 rounded-full bg-framboise text-white text-body-xs font-semibold flex items-center justify-center">3</span>
+              <h2 class="font-display text-body-lg text-encre">Générer votre œuvre</h2>
+            </div>
+            <button class="w-full btn-primary !rounded-card justify-center">
+              Générer mon œuvre ✨
+            </button>
+            <p class="font-hand text-hand-sm text-framboise mt-3 text-center rotate-[-1deg]">nos pinceaux travaillent…</p>
+          </div>
+
+          <!-- Step 4: Text -->
+          <div class="py-5">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-7 h-7 rounded-full bg-framboise text-white text-body-xs font-semibold flex items-center justify-center">4</span>
+              <h2 class="font-display text-body-lg text-encre">Ajouter du texte</h2>
+            </div>
+            <div class="space-y-3">
+              <div>
+                <label class="text-body-sm font-medium text-encre mb-1 block">Texte 1</label>
+                <input type="text" placeholder={configuratorDefaults.text1} class="w-full px-4 py-2.5 rounded-lg border border-line text-body-sm focus:border-framboise focus:outline-none" />
+              </div>
+              <div>
+                <label class="text-body-sm font-medium text-encre mb-1 block">Texte 2</label>
+                <input type="text" placeholder={configuratorDefaults.text2} class="w-full px-4 py-2.5 rounded-lg border border-line text-body-sm focus:border-framboise focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 5: Support & taille -->
+          <div class="py-5">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-7 h-7 rounded-full bg-framboise text-white text-body-xs font-semibold flex items-center justify-center">5</span>
+              <h2 class="font-display text-body-lg text-encre">Support & taille</h2>
+            </div>
+            <div class="flex gap-2 mb-4">
+              <button class="flex-1 px-4 py-2.5 rounded-full bg-encre text-paper text-body-sm font-medium">Digitale</button>
+              <button class="flex-1 px-4 py-2.5 rounded-full border border-line text-body-sm text-muted">Poster</button>
+              <button class="flex-1 px-4 py-2.5 rounded-full border border-line text-body-sm text-muted">Toile</button>
+            </div>
+            {!isDigital && (
+              <div class="flex flex-wrap gap-2">
+                {PRICING.poster.map((opt, i) => (
+                  <button class={`px-4 py-2 rounded-full text-body-sm ${i === 0 ? 'bg-encre text-paper' : 'border border-line text-muted'}`}>
+                    {opt.size}
+                  </button>
+                ))}
+              </div>
+            )}
+            <p class="text-body-xs text-muted mt-3">+ la digitale HD offerte avec tout support physique</p>
+          </div>
+
+          <!-- Step 6: Extras -->
+          <div class="py-5">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-7 h-7 rounded-full bg-framboise text-white text-body-xs font-semibold flex items-center justify-center">6</span>
+              <h2 class="font-display text-body-lg text-encre">Extras</h2>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              {['Sans cadre', 'Cadre alu noir', 'Cadre bois'].map((opt, i) => (
+                <button class={`rounded-card p-3 text-center border-2 ${i === 0 ? 'border-framboise' : 'border-line'}`}>
+                  <div class="aspect-square rounded-lg bg-line/20 mb-2"></div>
+                  <span class="text-body-xs font-medium block">{opt}</span>
+                  <span class="text-body-xs text-muted">{i === 0 ? '+0 €' : '+24,95 €'}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Price recap -->
+        <div class="mt-6 p-5 bg-white rounded-card-lg border border-line">
+          <div class="flex items-baseline justify-between mb-2">
+            <span class="price-current text-display-md">{formatPrice(basePrice)}</span>
+            <span class="price-old text-body">{formatPrice(basePrice / 0.8)}</span>
+          </div>
+          <p class="text-body-xs text-muted">TVA incluse · Livraison 5-9 jours ouvrés</p>
+          <p class="text-body-xs text-framboise font-medium mt-1">Forte demande — disponibilité limitée</p>
+        </div>
+
+        <!-- Expert verification block -->
+        <div class="mt-4 p-5 bg-wash-vert rounded-card-lg border border-line/50">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-medium text-body text-encre">Vérification par un expert — incluse</span>
+            <div class="text-right">
+              <span class="text-body-xs text-muted line-through">10,00 €</span>
+              <span class="text-body font-semibold text-green-700 ml-1">0,00 €</span>
+            </div>
+          </div>
+          <p class="text-body-sm text-muted">Chaque œuvre est vérifiée et ajustée à la main par nos artistes avant impression. Vous recevez l'aperçu final par email.</p>
+        </div>
+
+        <!-- CTA -->
+        <button class="w-full btn-primary !rounded-card !py-4 text-body font-semibold mt-5 justify-center">
+          Valider mon œuvre et commander
+        </button>
+
+        <!-- Payment logos -->
+        <div class="mt-4 p-4 bg-white rounded-card border border-line flex items-center justify-between">
+          <span class="text-body-xs text-muted">Paiement 100% sécurisé</span>
+          <div class="flex items-center gap-3 opacity-40">
+            <span class="text-body-xs font-medium">Visa</span>
+            <span class="text-body-xs font-medium">MC</span>
+            <span class="text-body-xs font-medium">PayPal</span>
+            <span class="text-body-xs font-medium">Apple Pay</span>
+          </div>
+        </div>
+
+        <!-- Specs band -->
+        <div class="mt-4 grid grid-cols-4 gap-0 rounded-card border border-line overflow-hidden bg-white">
+          {[
+            { label: 'Aperçu 24h', icon: '⏱' },
+            { label: 'Imprimé FR', icon: '🇫🇷' },
+            { label: 'A4→90×60', icon: '📐' },
+            { label: '5-9 jours', icon: '📦' },
+          ].map((spec, i) => (
+            <div class={`flex flex-col items-center py-3 text-center ${i > 0 ? 'border-l border-line' : ''}`}>
+              <span class="text-lg mb-0.5" aria-hidden="true">{spec.icon}</span>
+              <span class="text-body-xs text-muted">{spec.label}</span>
+            </div>
+          ))}
+        </div>
+
+        <!-- Accordions: Description / Livraison / Garantie -->
+        <div class="mt-8 divide-y divide-line">
+          <details class="group" open>
+            <summary class="accordion-trigger cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+              <span>Description</span>
+              <svg class="w-5 h-5 text-muted shrink-0 transition-transform duration-300 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7" /></svg>
+            </summary>
+            <div class="pb-6 text-body text-muted leading-relaxed space-y-4">
+              <p>{intro}</p>
+              {secondaryKws.length > 0 && (
+                <p>Que vous cherchiez {secondaryKws.slice(0, 3).join(', ')}{secondaryKws.length > 3 ? ` ou ${secondaryKws[3]}` : ''}, notre {h1.toLowerCase()} est la solution idéale pour un cadeau unique et émouvant.</p>
+              )}
+              {pillar && (
+                <p>Découvrez toutes nos créations dans la catégorie <a href={pillar.slug} class="text-framboise hover:text-framboise-dark">{pillar.label.toLowerCase()}</a>.</p>
+              )}
+            </div>
+          </details>
+          <details class="group">
+            <summary class="accordion-trigger cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+              <span>Livraison & retours</span>
+              <svg class="w-5 h-5 text-muted shrink-0 transition-transform duration-300 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7" /></svg>
+            </summary>
+            <div class="pb-6 text-body text-muted leading-relaxed space-y-3">
+              <p><strong>Digital :</strong> envoyé par email sous 24h après validation.</p>
+              <p><strong>Poster & Toile :</strong> impression en France, livraison sous 5-9 jours ouvrés. Soigneusement emballé dans un tube rigide (posters) ou carton renforcé (toiles).</p>
+              <p><strong>Livraison express :</strong> +9,95 € pour une livraison sous 3-5 jours ouvrés.</p>
+              <p><strong>Retours :</strong> satisfait ou retouché. Si l'œuvre ne vous convient pas, nous la retouchons gratuitement.</p>
+            </div>
+          </details>
+          <details class="group">
+            <summary class="accordion-trigger cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+              <span>Notre garantie</span>
+              <svg class="w-5 h-5 text-muted shrink-0 transition-transform duration-300 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7" /></svg>
+            </summary>
+            <div class="pb-6 text-body text-muted leading-relaxed space-y-3">
+              <p><strong>Aperçu gratuit :</strong> vous voyez le résultat avant de payer. Aucune surprise.</p>
+              <p><strong>Vérification experte :</strong> chaque œuvre est vérifiée et ajustée par nos artistes avant impression.</p>
+              <p><strong>Qualité premium :</strong> papier 200g, impression haute définition, couleurs fidèles et durables.</p>
+              <p><strong>Retouches illimitées :</strong> si un détail ne vous convient pas, nous ajustons jusqu'à votre entière satisfaction.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UGC section placeholder -->
+  <section class="section bg-white border-t border-line">
+    <div class="container-site">
+      <h2 class="font-display text-display-md text-encre mb-8">Vu chez nos clients</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {[1,2,3,4].map(() => (
+          <div class="aspect-square rounded-card-lg bg-line/30"></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial dark section (Sofalt style) -->
+  <section class="relative bg-encre text-paper overflow-hidden">
+    <div class="grid grid-cols-1 md:grid-cols-2">
+      <div class="aspect-square md:aspect-auto bg-encre/50">
+        <svg viewBox="0 0 400 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="400" fill="#3a3530" />
+          <rect x="80" y="60" width="240" height="280" rx="8" fill="#4a4540" />
+        </svg>
+      </div>
+      <div class="flex flex-col justify-center p-10 md:p-16 lg:p-20">
+        <p class="text-body-xs font-semibold uppercase tracking-[0.2em] text-paper/40 mb-4">JeLuiOffre</p>
+        <h2 class="font-display text-display-lg text-paper leading-tight">
+          {wash === 'rose' ? 'Son premier portrait.' :
+           wash === 'violet' ? 'L\'amour, en œuvre d\'art.' :
+           wash === 'ocre' ? 'Les années comptent.' :
+           wash === 'vert' ? 'Votre tribu, sublimée.' :
+           'L\'émotion, sur vos murs.'}
+        </h2>
+        <p class="font-hand text-hand text-framboise-light mt-3 rotate-[-2deg]">
+          {wash === 'rose' ? 'bienvenue dans la famille' :
+           wash === 'violet' ? 'pour toujours' :
+           wash === 'ocre' ? 'chaque année est précieuse' :
+           wash === 'vert' ? 'ensemble, c\'est tout' :
+           'envoyez une photo, recevez une œuvre'}
+        </p>
+        <a href={pillarSlug || '/nos-3-styles'} class="btn-ghost !text-paper/80 hover:!text-paper mt-6 inline-flex">
+          Découvrir la collection →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Avis -->
+  <section class="section">
+    <div class="container-site max-w-3xl">
+      <h2 class="font-display text-display-md text-encre mb-8">Ils ont offert</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-6 bg-white rounded-card-lg border border-line">
+          <div class="flex items-center gap-1 mb-3">
+            {[1,2,3,4,5].map(() => (<span class="text-framboise">★</span>))}
+          </div>
+          <p class="text-body text-muted italic mb-3">"Ma mère a pleuré en ouvrant le paquet. Le portrait aquarelle est magnifique, fidèle et tellement émouvant. Merci !"</p>
+          <p class="text-body-sm font-medium text-encre">— Sophie L.</p>
+        </div>
+        <div class="p-6 bg-white rounded-card-lg border border-line">
+          <div class="flex items-center gap-1 mb-3">
+            {[1,2,3,4,5].map(() => (<span class="text-framboise">★</span>))}
+          </div>
+          <p class="text-body text-muted italic mb-3">"Commandé en urgence pour un anniversaire, reçu l'aperçu en 12h. La qualité d'impression est top. Je recommande les yeux fermés."</p>
+          <p class="text-body-sm font-medium text-encre">— Thomas M.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ produit -->
+  {faq && faq.length > 0 && <FAQ items={faq} title={`FAQ — ${h1}`} />}
+
+  <!-- Cross-links -->
+  {crossLinks.length > 0 && <CrossLinks pages={crossLinks} />}
+</BaseLayout>

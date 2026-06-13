@@ -1,0 +1,18 @@
+---
+const items = [
+  { icon: '⏱', label: 'Aperçu 24h', desc: 'Recevez votre œuvre sous 24h' },
+  { icon: '🇫🇷', label: 'Imprimé en France', desc: 'Papier premium 200g' },
+  { icon: '📐', label: 'A4 → 90×60 cm', desc: 'Du bureau au salon' },
+  { icon: '📦', label: 'Livraison 5-9 j', desc: 'Soigneusement emballé' },
+];
+---
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+  {items.map(item => (
+    <div class="flex flex-col items-center text-center p-5 rounded-card bg-white border border-line/50">
+      <span class="text-2xl mb-2" aria-hidden="true">{item.icon}</span>
+      <span class="font-medium text-body-sm text-encre">{item.label}</span>
+      <span class="text-body-xs text-muted mt-0.5">{item.desc}</span>
+    </div>
+  ))}
+</div>

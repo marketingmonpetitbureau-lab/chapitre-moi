@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+<BaseLayout title="Livraison — JeLuiOffre" description="Informations livraison. Aperçu 24h, impression France, livraison 5-9 jours.">
+  <Breadcrumb items={[{ label: 'Livraison' }]} />
+  <section class="container-site py-12 md:py-16">
+    <div class="max-w-3xl mx-auto text-center mb-14">
+      <h1 class="font-display text-display-xl text-encre mb-4">Livraison</h1>
+      <p class="text-body-lg text-muted">De la création à votre porte, chaque étape est pensée pour vous offrir une expérience sans accroc.</p>
+      <p class="font-hand text-hand text-framboise mt-3 rotate-[-2deg]">soigné du premier au dernier pixel</p>
+    </div>
+
+    <!-- Timeline des délais -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+      <div class="bg-white rounded-card-lg border border-line p-6 text-center">
+        <div class="w-14 h-14 rounded-full bg-wash-rose flex items-center justify-center mx-auto mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-framboise" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" /></svg>
+        </div>
+        <h2 class="font-display text-display-sm text-encre mb-2">Aperçu gratuit</h2>
+        <p class="text-body text-framboise font-medium mb-2">Sous 24 heures</p>
+        <p class="text-body-sm text-muted">Recevez votre aperçu par email dans les 24h suivant l'envoi de votre photo. Gratuit, sans engagement.</p>
+      </div>
+
+      <div class="bg-white rounded-card-lg border border-line p-6 text-center">
+        <div class="w-14 h-14 rounded-full bg-wash-ocre flex items-center justify-center mx-auto mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-framboise" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" /></svg>
+        </div>
+        <h2 class="font-display text-display-sm text-encre mb-2">Version digitale</h2>
+        <p class="text-body text-framboise font-medium mb-2">Immédiate</p>
+        <p class="text-body-sm text-muted">Après validation et paiement, recevez votre fichier HD par email en quelques minutes. Prêt à imprimer ou partager.</p>
+      </div>
+
+      <div class="bg-white rounded-card-lg border border-line p-6 text-center">
+        <div class="w-14 h-14 rounded-full bg-wash-vert flex items-center justify-center mx-auto mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-framboise" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0v10l-8 4m8-14l-8 4m0 0L4 7m8 4v10M4 7v10l8 4" /></svg>
+        </div>
+        <h2 class="font-display text-display-sm text-encre mb-2">Poster & toile</h2>
+        <p class="text-body text-framboise font-medium mb-2">5 à 9 jours ouvrés</p>
+        <p class="text-body-sm text-muted">Impression en France, emballage soigné, suivi de livraison inclus. Livraison partout en France métropolitaine.</p>
+      </div>
+    </div>
+
+    <!-- Option express -->
+    <div class="bg-wash-rose rounded-card-lg p-8 md:p-10 mb-16 max-w-3xl mx-auto">
+      <div class="flex flex-col md:flex-row items-center gap-6">
+        <div class="flex-shrink-0">
+          <div class="w-16 h-16 rounded-full bg-framboise text-white flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+          </div>
+        </div>
+        <div class="text-center md:text-left">
+          <h2 class="font-display text-display-sm text-encre mb-2">Option livraison express</h2>
+          <p class="text-body text-muted mb-2">Besoin de recevoir votre commande plus rapidement ? Optez pour la livraison express et recevez votre poster ou votre toile en <strong class="text-encre">3 à 5 jours ouvrés</strong>.</p>
+          <p class="text-body font-medium text-framboise">+ 9,95 € seulement</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Détails qualité -->
+    <div class="max-w-3xl mx-auto">
+      <h2 class="font-display text-display-md text-encre mb-8 text-center">Une qualité soignée à chaque étape</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-card-lg border border-line p-6">
+          <h3 class="font-display text-display-sm text-encre mb-3">Impression en France</h3>
+          <p class="text-body-sm text-muted">Toutes nos impressions sont réalisées en France par un imprimeur partenaire spécialisé dans la reproduction d'art. Papier premium 200g, couleurs fidèles et durables.</p>
+        </div>
+        <div class="bg-white rounded-card-lg border border-line p-6">
+          <h3 class="font-display text-display-sm text-encre mb-3">Emballage protecteur</h3>
+          <p class="text-body-sm text-muted">Chaque poster est envoyé dans un tube cartonné rigide pour éviter toute pliure. Les toiles canvas sont protégées par un carton renforcé avec coins en mousse.</p>
+        </div>
+        <div class="bg-white rounded-card-lg border border-line p-6">
+          <h3 class="font-display text-display-sm text-encre mb-3">Suivi de livraison</h3>
+          <p class="text-body-sm text-muted">Un numéro de suivi vous est envoyé par email dès l'expédition de votre commande. Suivez votre colis en temps réel jusqu'à votre porte.</p>
+        </div>
+        <div class="bg-white rounded-card-lg border border-line p-6">
+          <h3 class="font-display text-display-sm text-encre mb-3">Zone de livraison</h3>
+          <p class="text-body-sm text-muted">Nous livrons partout en France métropolitaine. Livraison en Corse, DOM-TOM et international : contactez-nous pour un devis personnalisé.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Récapitulatif -->
+    <div class="max-w-2xl mx-auto mt-16 bg-white rounded-card-lg border border-line overflow-hidden">
+      <div class="bg-encre text-white p-5">
+        <h2 class="font-display text-display-sm text-center">Récapitulatif des délais</h2>
+      </div>
+      <div class="divide-y divide-line">
+        <div class="flex justify-between items-center p-5">
+          <span class="text-body text-muted">Aperçu gratuit</span>
+          <span class="text-body font-medium text-encre">24h</span>
+        </div>
+        <div class="flex justify-between items-center p-5">
+          <span class="text-body text-muted">Version digitale (après paiement)</span>
+          <span class="text-body font-medium text-encre">Immédiate</span>
+        </div>
+        <div class="flex justify-between items-center p-5">
+          <span class="text-body text-muted">Poster / Toile — standard</span>
+          <span class="text-body font-medium text-encre">5-9 jours ouvrés</span>
+        </div>
+        <div class="flex justify-between items-center p-5">
+          <span class="text-body text-muted">Poster / Toile — express (+9,95 €)</span>
+          <span class="text-body font-medium text-framboise">3-5 jours ouvrés</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-12">
+      <a href="/affiche-personnalisee" class="btn-primary text-body">Créer mon œuvre →</a>
+    </div>
+  </section>
+</BaseLayout>

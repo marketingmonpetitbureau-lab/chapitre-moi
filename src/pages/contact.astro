@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+<BaseLayout title="Contact — JeLuiOffre" description="Contactez l'équipe JeLuiOffre. Nous répondons sous 24h.">
+  <Breadcrumb items={[{ label: 'Contactez-nous' }]} />
+  <section class="container-site py-12 md:py-16">
+    <div class="max-w-3xl mx-auto text-center mb-12">
+      <h1 class="font-display text-display-xl text-encre mb-4">Contactez-nous</h1>
+      <p class="text-body-lg text-muted">Une question, une demande particulière ou simplement envie de nous dire bonjour ? On vous répond sous 24h.</p>
+      <p class="font-hand text-hand text-framboise mt-3 rotate-[-2deg]">on adore lire vos messages</p>
+    </div>
+
+    <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-5 gap-10">
+      <!-- Formulaire -->
+      <div class="md:col-span-3">
+        <form action="/api/contact" method="POST" class="bg-white rounded-card-lg border border-line p-6 md:p-8 space-y-5">
+          <div>
+            <label for="name" class="block text-body-sm font-medium text-encre mb-1.5">Votre nom</label>
+            <input type="text" id="name" name="name" required class="w-full rounded-lg border border-line px-4 py-2.5 text-body-sm text-encre placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-framboise/30 focus:border-framboise" placeholder="Marie Dupont" />
+          </div>
+
+          <div>
+            <label for="email" class="block text-body-sm font-medium text-encre mb-1.5">Votre email</label>
+            <input type="email" id="email" name="email" required class="w-full rounded-lg border border-line px-4 py-2.5 text-body-sm text-encre placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-framboise/30 focus:border-framboise" placeholder="marie@exemple.com" />
+          </div>
+
+          <div>
+            <label for="subject" class="block text-body-sm font-medium text-encre mb-1.5">Sujet</label>
+            <select id="subject" name="subject" required class="w-full rounded-lg border border-line px-4 py-2.5 text-body-sm text-encre focus:outline-none focus:ring-2 focus:ring-framboise/30 focus:border-framboise">
+              <option value="" disabled selected>Choisissez un sujet</option>
+              <option value="question">Question sur une commande</option>
+              <option value="apercu">Demande d'aperçu</option>
+              <option value="retouche">Demande de retouche</option>
+              <option value="livraison">Question sur la livraison</option>
+              <option value="partenariat">Partenariat / Presse</option>
+              <option value="autre">Autre</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="message" class="block text-body-sm font-medium text-encre mb-1.5">Votre message</label>
+            <textarea id="message" name="message" rows="5" required class="w-full rounded-lg border border-line px-4 py-2.5 text-body-sm text-encre placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-framboise/30 focus:border-framboise resize-y" placeholder="Décrivez votre demande..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary w-full text-body">Envoyer le message</button>
+        </form>
+      </div>
+
+      <!-- Infos de contact -->
+      <div class="md:col-span-2 space-y-6">
+        <div class="bg-white rounded-card-lg border border-line p-6">
+          <h2 class="font-display text-display-sm text-encre mb-4">Par email</h2>
+          <a href="mailto:bonjour@jeluioffre.com" class="text-framboise hover:text-framboise-dark text-body font-medium break-all">bonjour@jeluioffre.com</a>
+          <p class="text-body-sm text-muted mt-2">Nous répondons à tous les emails sous 24 heures, du lundi au vendredi.</p>
+        </div>
+
+        <div class="bg-white rounded-card-lg border border-line p-6">
+          <h2 class="font-display text-display-sm text-encre mb-4">Sur Instagram</h2>
+          <a href="https://instagram.com/jeluioffre" target="_blank" rel="noopener noreferrer" class="text-framboise hover:text-framboise-dark text-body font-medium">@jeluioffre</a>
+          <p class="text-body-sm text-muted mt-2">Retrouvez nos dernières créations et envoyez-nous un DM. On répond aussi par là !</p>
+        </div>
+
+        <div class="bg-wash-rose rounded-card-lg p-6">
+          <h2 class="font-display text-display-sm text-encre mb-3">Horaires</h2>
+          <ul class="text-body-sm text-muted space-y-1.5">
+            <li class="flex justify-between"><span>Lundi - Vendredi</span><span class="text-encre font-medium">9h - 18h</span></li>
+            <li class="flex justify-between"><span>Samedi</span><span class="text-encre font-medium">10h - 16h</span></li>
+            <li class="flex justify-between"><span>Dimanche</span><span class="text-muted">Fermé</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

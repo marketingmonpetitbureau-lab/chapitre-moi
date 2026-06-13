@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply font-body text-encre bg-paper;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+
+  ::selection {
+    @apply bg-framboise/20 text-encre;
+  }
+
+  /* Focus visible for a11y */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-framboise rounded-sm;
+  }
+}
+
+@layer components {
+  /* Pill button — primary framboise */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+      bg-framboise text-white font-body font-medium
+      px-8 py-3.5 rounded-full
+      transition-all duration-200
+      hover:bg-framboise-dark hover:shadow-lg hover:-translate-y-0.5
+      focus-visible:outline-framboise
+      text-body-sm tracking-wide;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+      border-2 border-encre text-encre font-body font-medium
+      px-8 py-3 rounded-full
+      transition-all duration-200
+      hover:bg-encre hover:text-paper
+      text-body-sm tracking-wide;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-1.5
+      text-framboise font-medium
+      transition-colors duration-150
+      hover:text-framboise-dark
+      text-body-sm;
+  }
+
+  /* Card component */
+  .card {
+    @apply bg-white rounded-card-lg overflow-hidden
+      border border-line/60
+      transition-all duration-200
+      hover:-translate-y-1 hover:shadow-md;
+  }
+
+  /* Section spacing */
+  .section {
+    @apply py-16 md:py-24;
+  }
+
+  .container-site {
+    @apply max-w-site mx-auto px-5 md:px-8;
+  }
+
+  /* Annotation manuscrite (signature de marque) */
+  .annotation {
+    @apply font-hand text-framboise rotate-[-2deg] inline-block;
+  }
+
+  /* Wash backgrounds by universe */
+  .wash-rose { @apply bg-wash-rose; }
+  .wash-violet { @apply bg-wash-violet; }
+  .wash-ocre { @apply bg-wash-ocre; }
+  .wash-vert { @apply bg-wash-vert; }
+
+  /* Accordion */
+  .accordion-trigger {
+    @apply w-full flex items-center justify-between py-5
+      text-left font-display text-display-sm
+      border-b border-line;
+  }
+
+  .accordion-content {
+    @apply overflow-hidden transition-all duration-300;
+  }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    @apply flex items-center gap-2 text-body-xs text-muted py-4;
+  }
+  .breadcrumb a {
+    @apply hover:text-encre transition-colors duration-150;
+  }
+  .breadcrumb .sep {
+    @apply text-line select-none;
+  }
+
+  /* Price display */
+  .price-current {
+    @apply text-framboise font-display text-display-sm font-semibold;
+  }
+  .price-old {
+    @apply text-muted line-through text-body-sm ml-2;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

@@ -1,0 +1,257 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Reassurance from '../components/Reassurance.astro';
+import ProductCard from '../components/ProductCard.astro';
+import FAQ from '../components/FAQ.astro';
+
+const schema = [
+  {
+    "@type": "Organization",
+    "name": "JeLuiOffre",
+    "url": "https://jeluioffre.com",
+    "logo": "https://jeluioffre.com/favicon.svg",
+    "description": "Transformez vos photos en œuvres d'art personnalisées. Aperçu gratuit en 24h, imprimé en France.",
+  },
+  {
+    "@type": "WebSite",
+    "name": "JeLuiOffre",
+    "url": "https://jeluioffre.com",
+  },
+];
+
+const bestSellers = [
+  { slug: '/portrait-aquarelle', label: 'Portrait aquarelle', annotation: 'le plus offert', wash: '' },
+  { slug: '/cadeau-couple-personnalise', label: 'Cadeau couple', annotation: 'pour les amoureux', wash: 'violet' },
+  { slug: '/cadeau-naissance-personnalise', label: 'Cadeau naissance', annotation: 'pour les nouveaux parents', wash: 'rose' },
+  { slug: '/portrait-chien-personnalise', label: 'Portrait de votre animal', annotation: 'le bon garçon', wash: 'ocre' },
+];
+
+const occasions = [
+  { slug: '/cadeau-mariage-personnalise', label: 'Mariage', wash: 'violet' },
+  { slug: '/cadeau-anniversaire-personnalise', label: 'Anniversaire', wash: 'ocre' },
+  { slug: '/cadeau-naissance-personnalise', label: 'Naissance', wash: 'rose' },
+  { slug: '/affiche-famille-personnalisee', label: 'Famille', wash: 'vert' },
+  { slug: '/cadeau-derniere-minute', label: 'Dernière minute', wash: '' },
+  { slug: '/portrait-personnalise', label: 'Portraits', wash: '' },
+];
+
+const homeFaq = [
+  { q: 'Comment fonctionne JeLuiOffre ?', a: 'C\'est simple : envoyez une photo, choisissez votre style artistique (aquarelle, illustration ou minimaliste), et recevez un aperçu gratuit sous 24h. Si l\'œuvre vous plaît, commandez-la en poster, toile ou digital. Chaque création est vérifiée par nos artistes avant impression en France.' },
+  { q: 'L\'œuvre est-elle vraiment créée par une IA ?', a: 'Oui, nous utilisons une intelligence artificielle artistique de dernière génération pour transformer vos photos. Mais chaque œuvre est ensuite vérifiée et ajustée à la main par nos experts pour garantir un résultat fidèle, émouvant et prêt à imprimer en qualité musée.' },
+  { q: 'Quelle qualité de photo faut-il envoyer ?', a: 'Une photo nette, bien éclairée, prise avec un smartphone récent suffit. L\'important est que les visages (ou l\'animal) soient clairement visibles. Notre équipe vous alerte si la qualité est insuffisante.' },
+  { q: 'Combien de temps faut-il pour recevoir ma commande ?', a: 'L\'aperçu numérique est envoyé sous 24h. Après validation, l\'impression et la livraison prennent 5 à 9 jours ouvrés. Le format digital est disponible immédiatement après validation.' },
+  { q: 'Puis-je faire un portrait de mon animal ?', a: 'Absolument ! Chiens, chats et tous les compagnons sont les bienvenus. Aucun supplément animal chez JeLuiOffre — même grille de prix que pour les humains.' },
+];
+---
+
+<BaseLayout
+  title="JeLuiOffre — Transformez vos photos en œuvres d'art personnalisées | Aperçu gratuit 24h"
+  description="Transformez vos photos en œuvres d'art personnalisées : aquarelle, illustration ou minimaliste. Aperçu gratuit en 24h. Imprimé en France."
+  schema={schema}
+>
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <div class="container-site py-20 md:py-32 flex flex-col items-center text-center">
+      <p class="text-body-xs font-semibold uppercase tracking-[0.2em] text-muted mb-5">
+        Affiches & portraits personnalisés par IA
+      </p>
+      <h1 class="font-display text-display-xl md:text-[4.5rem] text-encre max-w-3xl text-balance leading-[1.05]">
+        Vos plus beaux moments, transformés en œuvres d'art
+      </h1>
+      <p class="font-hand text-hand-lg text-framboise mt-4 rotate-[-2deg]">
+        envoyez une photo, recevez une œuvre
+      </p>
+      <p class="text-body-lg text-muted max-w-xl mt-6">
+        Aquarelle, illustration ou minimaliste — chaque création est vérifiée par nos artistes et imprimée en France. Aperçu gratuit en 24h.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center gap-4 mt-10">
+        <a href="/comment-ca-marche" class="btn-primary text-body">
+          Créer mon œuvre →
+        </a>
+        <a href="/nos-3-styles" class="btn-secondary">
+          Découvrir nos styles
+        </a>
+      </div>
+      <p class="text-body-xs text-muted mt-5">Dès 19,95 € · Aperçu gratuit · Imprimé en France</p>
+    </div>
+  </section>
+
+  <!-- 3 STYLES PREVIEW -->
+  <section class="section bg-white border-y border-line">
+    <div class="container-site">
+      <div class="text-center mb-12">
+        <p class="text-body-xs font-semibold uppercase tracking-[0.2em] text-muted mb-3">Trois styles, une même émotion</p>
+        <h2 class="font-display text-display-lg text-encre">Choisissez votre style artistique</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Aquarelle -->
+        <div class="text-center group">
+          <div class="aspect-square rounded-card-lg overflow-hidden bg-wash-rose mb-5 relative">
+            <svg viewBox="0 0 400 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="400" fill="#FAEDF2" />
+              <circle cx="200" cy="170" r="60" fill="none" stroke="#d4a0b8" stroke-width="2" opacity="0.4" />
+              <path d="M140 310 Q200 260 260 310" fill="none" stroke="#d4a0b8" stroke-width="2" opacity="0.3" />
+              <circle cx="160" cy="100" r="20" fill="#d4a0b8" opacity="0.15" />
+              <circle cx="250" cy="130" r="30" fill="#c48ba8" opacity="0.1" />
+              <circle cx="180" cy="250" r="40" fill="#d4a0b8" opacity="0.08" />
+            </svg>
+            <span class="absolute bottom-4 left-4 font-hand text-hand text-framboise rotate-[-3deg] bg-white/80 px-3 py-1 rounded-lg">
+              douceur & poésie
+            </span>
+          </div>
+          <h3 class="font-display text-display-sm text-encre mb-2">Aquarelle</h3>
+          <p class="text-body-sm text-muted">Touches de couleur fondues, lumière douce, émotion pure. Notre style le plus offert.</p>
+        </div>
+        <!-- Illustration -->
+        <div class="text-center group">
+          <div class="aspect-square rounded-card-lg overflow-hidden bg-wash-ocre mb-5 relative">
+            <svg viewBox="0 0 400 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="400" fill="#FAF1E2" />
+              <circle cx="200" cy="170" r="60" fill="none" stroke="#c4a060" stroke-width="3" opacity="0.5" />
+              <path d="M140 310 Q200 260 260 310" fill="none" stroke="#c4a060" stroke-width="3" opacity="0.4" />
+              <rect x="160" y="100" width="80" height="5" rx="2" fill="#c4a060" opacity="0.3" />
+              <rect x="150" y="115" width="100" height="5" rx="2" fill="#c4a060" opacity="0.2" />
+            </svg>
+            <span class="absolute bottom-4 left-4 font-hand text-hand text-framboise rotate-[-3deg] bg-white/80 px-3 py-1 rounded-lg">
+              moderne & expressif
+            </span>
+          </div>
+          <h3 class="font-display text-display-sm text-encre mb-2">Illustration</h3>
+          <p class="text-body-sm text-muted">Lignes franches, couleurs vives, personnalité affirmée. Idéal pour les cadeaux fun.</p>
+        </div>
+        <!-- Minimaliste -->
+        <div class="text-center group">
+          <div class="aspect-square rounded-card-lg overflow-hidden bg-[#F5F0EA] mb-5 relative">
+            <svg viewBox="0 0 400 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="400" fill="#F5F0EA" />
+              <path d="M160 220 Q170 150 200 140 Q230 130 240 170 Q250 210 230 240 Q210 270 190 260 Q160 250 160 220Z" fill="none" stroke="#8a8078" stroke-width="2" opacity="0.5" />
+            </svg>
+            <span class="absolute bottom-4 left-4 font-hand text-hand text-framboise rotate-[-3deg] bg-white/80 px-3 py-1 rounded-lg">
+              l'essentiel, rien de plus
+            </span>
+          </div>
+          <h3 class="font-display text-display-sm text-encre mb-2">Minimaliste</h3>
+          <p class="text-body-sm text-muted">Un trait, une essence. L'élégance du moins. Pour les amoureux du design épuré.</p>
+        </div>
+      </div>
+      <div class="text-center mt-10">
+        <a href="/nos-3-styles" class="btn-ghost">Comparer les 3 styles en détail →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMENT ÇA MARCHE -->
+  <section class="section">
+    <div class="container-site">
+      <div class="text-center mb-14">
+        <p class="text-body-xs font-semibold uppercase tracking-[0.2em] text-muted mb-3">Simple comme bonjour</p>
+        <h2 class="font-display text-display-lg text-encre">Comment ça marche</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-4xl mx-auto">
+        <div class="text-center">
+          <div class="w-16 h-16 rounded-full bg-framboise/10 text-framboise font-display text-display-sm flex items-center justify-center mx-auto mb-5">1</div>
+          <h3 class="font-display text-display-sm text-encre mb-2">Envoyez votre photo</h3>
+          <p class="text-body-sm text-muted">Choisissez la photo qui compte. Un sourire, un regard, un moment — même un selfie suffit.</p>
+        </div>
+        <div class="text-center">
+          <div class="w-16 h-16 rounded-full bg-framboise/10 text-framboise font-display text-display-sm flex items-center justify-center mx-auto mb-5">2</div>
+          <h3 class="font-display text-display-sm text-encre mb-2">Notre IA crée votre œuvre</h3>
+          <p class="text-body-sm text-muted">Aquarelle, illustration ou minimaliste — votre photo devient art. Un expert vérifie chaque création.</p>
+        </div>
+        <div class="text-center">
+          <div class="w-16 h-16 rounded-full bg-framboise/10 text-framboise font-display text-display-sm flex items-center justify-center mx-auto mb-5">3</div>
+          <h3 class="font-display text-display-sm text-encre mb-2">Recevez & offrez</h3>
+          <p class="text-body-sm text-muted">Aperçu gratuit en 24h. Validez, et recevez votre œuvre imprimée en France sous 5-9 jours.</p>
+        </div>
+      </div>
+      <div class="text-center mt-12">
+        <a href="/comment-ca-marche" class="btn-primary">Créer mon œuvre →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEST-SELLERS -->
+  <section class="section bg-white border-y border-line">
+    <div class="container-site">
+      <div class="text-center mb-12">
+        <p class="text-body-xs font-semibold uppercase tracking-[0.2em] text-muted mb-3">Nos créations les plus offertes</p>
+        <h2 class="font-display text-display-lg text-encre">Les best-sellers</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {bestSellers.map(item => (
+          <ProductCard
+            slug={item.slug}
+            label={item.label}
+            wash={item.wash}
+            annotation={item.annotation}
+            price="Dès 19,95 €"
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- OCCASIONS -->
+  <section class="section">
+    <div class="container-site">
+      <div class="text-center mb-12">
+        <h2 class="font-display text-display-lg text-encre">Trouvez le cadeau parfait</h2>
+        <p class="text-body-lg text-muted mt-3">Pour chaque occasion, une œuvre unique</p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        {occasions.map(item => (
+          <a
+            href={item.slug}
+            class={`rounded-card-lg p-6 text-center transition-all duration-200 hover:-translate-y-1 hover:shadow-md no-underline ${item.wash ? `bg-wash-${item.wash}` : 'bg-white border border-line'}`}
+          >
+            <span class="font-display text-display-sm text-encre block">{item.label}</span>
+            <span class="text-body-xs text-muted mt-1 block">Découvrir →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- REASSURANCE -->
+  <section class="section bg-white border-y border-line">
+    <div class="container-site max-w-4xl">
+      <Reassurance />
+    </div>
+  </section>
+
+  <!-- EDITORIAL DARK SECTION (style Sofalt) -->
+  <section class="relative bg-encre text-paper overflow-hidden py-20 md:py-32">
+    <div class="container-site flex flex-col md:flex-row items-center gap-12">
+      <div class="md:w-1/2">
+        <div class="aspect-[4/3] rounded-card-lg overflow-hidden bg-encre/50">
+          <svg viewBox="0 0 400 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="300" fill="#3a3530" />
+            <rect x="40" y="30" width="150" height="200" rx="8" fill="#4a4540" />
+            <rect x="210" y="60" width="150" height="170" rx="8" fill="#4a4540" />
+            <circle cx="115" cy="100" r="30" fill="#5a5550" />
+            <circle cx="285" cy="120" r="25" fill="#5a5550" />
+          </svg>
+        </div>
+      </div>
+      <div class="md:w-1/2 max-w-md">
+        <p class="text-body-xs font-semibold uppercase tracking-[0.2em] text-paper/40 mb-4">JeLuiOffre</p>
+        <h2 class="font-display text-display-lg text-paper leading-tight">
+          Le cadeau qui fait monter les larmes.
+        </h2>
+        <p class="font-hand text-hand-lg text-framboise-light mt-4 rotate-[-2deg]">
+          celui qu'on n'oublie jamais
+        </p>
+        <p class="text-body text-paper/60 mt-6">
+          Une photo. Trois styles. Un moment figé pour l'éternité. Chez JeLuiOffre, nous croyons que les plus beaux cadeaux racontent une histoire — la vôtre.
+        </p>
+        <a href="/a-propos" class="btn-ghost !text-paper/80 hover:!text-paper mt-6 inline-flex">
+          Découvrir notre histoire →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <FAQ items={homeFaq} title="Questions fréquentes" />
+
+</BaseLayout>
